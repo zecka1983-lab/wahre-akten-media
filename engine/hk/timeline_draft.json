@@ -1,0 +1,383 @@
+{
+"duration": 419.828,
+"lines": [
+{
+"id": "h1",
+"chapter": "c0",
+"start": 1.0,
+"end": 5.285,
+"text": "Wusstest du, dass in Bayern ein Mörder nach seiner Tat noch tagelang im Haus seiner Opfer blieb?"
+},
+{
+"id": "h2",
+"chapter": "c0",
+"start": 5.735,
+"end": 13.067,
+"text": "Er fütterte das Vieh. Er heizte den Ofen. Er aß ihr Brot. Und als Besucher an die Tür klopften, war er noch da."
+},
+{
+"id": "h3",
+"chapter": "c0",
+"start": 13.517,
+"end": 21.278,
+"text": "Sechs Menschen starben in dieser Nacht. Die Polizei verhörte über hundert Verdächtige. Und bis heute weiß niemand, wer es war."
+},
+{
+"id": "h4",
+"chapter": "c0",
+"start": 21.728,
+"end": 26.264,
+"text": "Das ist die Geschichte von Hinterkaifeck. Dem rätselhaftesten Verbrechen Deutschlands."
+},
+{
+"id": "a1",
+"chapter": "c1",
+"start": 28.314,
+"end": 34.512,
+"text": "Frühjahr 1922. Oberbayern, zwischen Ingolstadt und Schrobenhausen."
+},
+{
+"id": "a2",
+"chapter": "c1",
+"start": 34.962,
+"end": 44.791,
+"text": "Hier, am Rand eines dunklen Waldes, steht ein einsamer Bauernhof. Die Leute nennen ihn Hinterkaifeck. Der nächste Nachbar wohnt einen halben Kilometer entfernt."
+},
+{
+"id": "a3",
+"chapter": "c1",
+"start": 45.241,
+"end": 54.345,
+"text": "Auf dem Hof lebt die Familie Gruber. Andreas Gruber, dreiundsechzig, ein harter, verschlossener Mann. Seine Frau Cäzilia, zweiundsiebzig."
+},
+{
+"id": "a4",
+"chapter": "c1",
+"start": 54.795,
+"end": 66.024,
+"text": "Ihre Tochter Viktoria, fünfunddreißig. Ihr Mann ist im Ersten Weltkrieg gefallen. Und Viktorias zwei Kinder: die kleine Cäzilia, sieben Jahre alt, und der zweijährige Josef."
+},
+{
+"id": "a5",
+"chapter": "c1",
+"start": 66.474,
+"end": 76.725,
+"text": "Im Dorf redet man nicht gern über die Grubers. Es gibt Gerüchte über die Familie. Dunkle Gerüchte. Ein Gericht hatte Vater und Tochter Jahre zuvor sogar verurteilt."
+},
+{
+"id": "a6",
+"chapter": "c1",
+"start": 77.175,
+"end": 81.164,
+"text": "Die Grubers bleiben unter sich. Und genau das wird ihnen zum Verhängnis."
+},
+{
+"id": "b1",
+"chapter": "c2",
+"start": 83.214,
+"end": 91.4,
+"text": "Im Herbst 1921 kündigt die Magd der Familie. Ganz plötzlich. Ihr Grund: Es spuke auf dem Hof."
+},
+{
+"id": "b2",
+"chapter": "c2",
+"start": 91.85,
+"end": 100.511,
+"text": "Sie hört Schritte auf dem Dachboden. Nachts. Wenn alle im Bett liegen. Niemand nimmt sie ernst. Sie packt ihre Sachen und geht."
+},
+{
+"id": "b3",
+"chapter": "c2",
+"start": 100.961,
+"end": 107.268,
+"text": "Ein halbes Jahr lang findet sich keine neue Magd. Und in dieser Zeit passieren Dinge, die sich niemand erklären kann."
+},
+{
+"id": "b4",
+"chapter": "c2",
+"start": 107.718,
+"end": 119.394,
+"text": "Ende März 1922 hat es geschneit. Eines Morgens entdeckt Andreas Gruber Fußspuren im Schnee. Sie kommen aus dem Wald und führen direkt zu seinem Hof."
+},
+{
+"id": "b5",
+"chapter": "c2",
+"start": 121.044,
+"end": 128.252,
+"text": "Er folgt ihnen. Aber es gibt keine Spuren, die wieder zurückführen. Wer auch immer gekommen ist – er ist nicht gegangen."
+},
+{
+"id": "b6",
+"chapter": "c2",
+"start": 128.702,
+"end": 137.359,
+"text": "Dann verschwindet der Hausschlüssel. Am Maschinenhaus ist das Schloss aufgebrochen. Auf dem Hof liegt eine fremde Zeitung, die hier niemand gekauft hat."
+},
+{
+"id": "b7",
+"chapter": "c2",
+"start": 137.809,
+"end": 144.474,
+"text": "Und wieder hört der Bauer Schritte über sich auf dem Dachboden. Er steigt mit einer Laterne hinauf. Er findet nichts."
+},
+{
+"id": "b8",
+"chapter": "c2",
+"start": 144.924,
+"end": 154.606,
+"text": "Andreas Gruber erzählt den Nachbarn davon. Sie bieten ihm Hilfe an. Ein paar Männer, ein Gewehr. Doch Gruber lehnt ab. Er habe keine Angst."
+},
+{
+"id": "b9",
+"chapter": "c2",
+"start": 156.356,
+"end": 158.218,
+"text": "Es ist die letzte Woche seines Lebens."
+},
+{
+"id": "n1",
+"chapter": "c3",
+"start": 160.268,
+"end": 172.274,
+"text": "Freitag, der 31. März 1922. Am Nachmittag kommt endlich eine neue Magd auf den Hof. Maria Baumgartner, vierundvierzig Jahre alt."
+},
+{
+"id": "n2",
+"chapter": "c3",
+"start": 172.724,
+"end": 179.711,
+"text": "Ihre Schwester begleitet sie bis zum Hof und verabschiedet sich am Abend. Sie ist der letzte Mensch, der die Familie lebend sieht."
+},
+{
+"id": "n3",
+"chapter": "c3",
+"start": 180.161,
+"end": 183.92,
+"text": "Maria Baumgartner wird nur wenige Stunden auf Hinterkaifeck leben."
+},
+{
+"id": "n4",
+"chapter": "c3",
+"start": 184.37,
+"end": 193.829,
+"text": "Was in dieser Nacht genau passiert, kann man nur aus den Spuren schließen. Wahrscheinlich wird einer nach dem anderen in den Stadel gelockt. Dort lauert jemand im Dunkeln."
+},
+{
+"id": "n5",
+"chapter": "c3",
+"start": 194.279,
+"end": 205.318,
+"text": "Erst die Großeltern. Dann Viktoria. Dann die kleine Cäzilia. Danach geht der Täter ins Haus. Zur neuen Magd. Und zum kleinen Josef in seinem Kinderwagen."
+},
+{
+"id": "n6",
+"chapter": "c3",
+"start": 206.968,
+"end": 211.666,
+"text": "Sechs Menschen. In einer einzigen Nacht. Und draußen merkt es niemand."
+},
+{
+"id": "m1",
+"chapter": "c4",
+"start": 213.716,
+"end": 216.491,
+"text": "Und jetzt beginnt der unheimlichste Teil dieser Geschichte."
+},
+{
+"id": "m2",
+"chapter": "c4",
+"start": 218.341,
+"end": 220.714,
+"text": "Der Täter flieht nicht. Er bleibt."
+},
+{
+"id": "m3",
+"chapter": "c4",
+"start": 221.164,
+"end": 227.403,
+"text": "Am Wochenende sehen Nachbarn Rauch aus dem Kamin von Hinterkaifeck aufsteigen. Jemand heizt den Ofen."
+},
+{
+"id": "m4",
+"chapter": "c4",
+"start": 227.853,
+"end": 235.472,
+"text": "Das Vieh im Stall wird gefüttert. In der Küche fehlt Brot, jemand hat Fleisch gegessen. Und der Hund ist im Stall angebunden."
+},
+{
+"id": "m5",
+"chapter": "c4",
+"start": 235.922,
+"end": 244.112,
+"text": "Am Samstag fehlt die kleine Cäzilia in der Schule. Ein Kaffeehändler klopft an die Tür. Niemand öffnet. Er geht weiter."
+},
+{
+"id": "m6",
+"chapter": "c4",
+"start": 244.562,
+"end": 249.249,
+"text": "Am Montag kommt der Postbote. Er legt die Post ab. Niemand holt sie."
+},
+{
+"id": "m7",
+"chapter": "c4",
+"start": 249.699,
+"end": 258.559,
+"text": "Am Dienstag repariert ein Monteur stundenlang den Motor im Maschinenhaus. Ganz allein. Er wundert sich, dass niemand von der Familie zu sehen ist."
+},
+{
+"id": "m8",
+"chapter": "c4",
+"start": 260.509,
+"end": 262.967,
+"text": "Was er nicht weiß: Vielleicht war er gar nicht allein."
+},
+{
+"id": "m9",
+"chapter": "c4",
+"start": 263.417,
+"end": 271.498,
+"text": "Erst am Nachmittag gehen drei Männer aus dem Dorf hinüber, um nachzusehen. Sie brechen die Stalltür auf. Und finden die Familie."
+},
+{
+"id": "e1",
+"chapter": "c5",
+"start": 273.548,
+"end": 278.93,
+"text": "Die Polizei aus München übernimmt den Fall. Und sofort ist klar: Ein Raubmord war das nicht."
+},
+{
+"id": "e2",
+"chapter": "c5",
+"start": 279.38,
+"end": 283.812,
+"text": "Im Haus liegt Geld. Viel Geld. Der Täter hat es kaum angerührt."
+},
+{
+"id": "e3",
+"chapter": "c5",
+"start": 284.262,
+"end": 294.896,
+"text": "Die Tatwaffe findet man erst ein Jahr später. Als der Hof abgerissen wird, liegt sie versteckt im Gebälk. Eine Reuthaue. Ein Werkzeug, wie es auf jedem Hof zu finden ist."
+},
+{
+"id": "e4",
+"chapter": "c5",
+"start": 296.146,
+"end": 305.365,
+"text": "Und dann passiert etwas, das man heute kaum glauben kann. Die Ermittler wissen nicht mehr weiter. Also schicken sie die Schädel der Opfer nach München – zu Hellsehern."
+},
+{
+"id": "e5",
+"chapter": "c5",
+"start": 305.815,
+"end": 312.273,
+"text": "Die sollen den Mörder sehen. Sie sehen nichts. Und die Schädel gehen später im Zweiten Weltkrieg verloren."
+},
+{
+"id": "e6",
+"chapter": "c5",
+"start": 312.723,
+"end": 317.456,
+"text": "Über hundert Verdächtige werden verhört. Jahrzehnte lang. Ohne Ergebnis."
+},
+{
+"id": "v1",
+"chapter": "c6",
+"start": 319.506,
+"end": 321.373,
+"text": "Zwei Namen tauchen immer wieder auf."
+},
+{
+"id": "v2",
+"chapter": "c6",
+"start": 321.823,
+"end": 330.812,
+"text": "Der erste: Lorenz Schlittenbauer. Der Nachbar. Er hatte einmal behauptet, der Vater des kleinen Josef zu sein, und es später wieder zurückgenommen."
+},
+{
+"id": "v3",
+"chapter": "c6",
+"start": 331.262,
+"end": 340.963,
+"text": "Schlittenbauer war einer der Männer, die die Toten fanden. Er ging allein ins Haus, während die anderen draußen warteten. Und er kannte sich auf dem Hof erstaunlich gut aus."
+},
+{
+"id": "v4",
+"chapter": "c6",
+"start": 341.413,
+"end": 344.793,
+"text": "Aber Beweise gab es nie. Er wurde nicht angeklagt."
+},
+{
+"id": "v5",
+"chapter": "c6",
+"start": 345.243,
+"end": 349.626,
+"text": "Der zweite Name ist noch unheimlicher: Karl Gabriel. Viktorias Ehemann."
+},
+{
+"id": "v6",
+"chapter": "c6",
+"start": 350.076,
+"end": 356.302,
+"text": "Er soll 1914 in Frankreich gefallen sein. Doch seine Leiche wurde nie gefunden."
+},
+{
+"id": "v7",
+"chapter": "c6",
+"start": 356.752,
+"end": 366.614,
+"text": "Nach dem Zweiten Weltkrieg erzählten Soldaten aus russischer Gefangenschaft, sie hätten dort einen Mann getroffen, der sagte, er sei der Mörder von Hinterkaifeck. War es Karl Gabriel?"
+},
+{
+"id": "v8",
+"chapter": "c6",
+"start": 367.064,
+"end": 372.811,
+"text": "Oder war es jemand ganz anderes? Ein Fremder, der monatelang unbemerkt auf dem Dachboden lebte?"
+},
+{
+"id": "z1",
+"chapter": "c7",
+"start": 374.861,
+"end": 380.923,
+"text": "Der Hof Hinterkaifeck existiert nicht mehr. 1923 wurde er abgerissen."
+},
+{
+"id": "z2",
+"chapter": "c7",
+"start": 381.373,
+"end": 386.757,
+"text": "Heute steht dort, wo er einmal war, nur ein kleines Marterl. Ein Gedenkstein am Feldrand."
+},
+{
+"id": "z3",
+"chapter": "c7",
+"start": 387.207,
+"end": 399.16,
+"text": "2007 haben Polizeischüler den Fall noch einmal mit modernen Methoden untersucht. Sie glauben, den Täter zu kennen. Aber den Namen haben sie nie veröffentlicht. Aus Rücksicht auf die Nachkommen."
+},
+{
+"id": "z4",
+"chapter": "c7",
+"start": 399.61,
+"end": 403.762,
+"text": "Und so bleibt Hinterkaifeck, was es seit über hundert Jahren ist: ein Rätsel."
+},
+{
+"id": "z5",
+"chapter": "c7",
+"start": 405.512,
+"end": 408.108,
+"text": "Fußspuren, die hinführen. Aber nicht zurück."
+},
+{
+"id": "cta",
+"chapter": "c7",
+"start": 408.558,
+"end": 417.378,
+"text": "Was glaubst du: Wer war der Mörder von Hinterkaifeck? Schreib deine Theorie in die Kommentare. Und abonniere, wenn du mehr solcher Geschichten hören willst."
+}
+]
+}

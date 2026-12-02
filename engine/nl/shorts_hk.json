@@ -1,0 +1,5 @@
+{"hkblieb": {"lines": [["h1",["img:h1"]],["h2",["img:h2"]],["m3",["img:chimney"]],["m4",["img:m4"]],["m5",["img:m5","img:door_knock"]],["m6",["img:m6"]],["m7",["img:m7"]],["m8|1.0",["img:fig_window"]],["m9",["img:m9"]],
+  {"id":"o_hkblieb","text":"Wer war der Mörder? Die ganze Geschichte – auf unserem Kanal.","shots":["img:cta"]}]},
+ "hkspuren": {"lines": [{"id":"k_hkspuren","text":"Wusstest du, dass ein Bauer im Schnee Fußspuren fand, die zu seinem Hof führten – aber keine wieder zurück?","shots":["img:footprints","img:b5"]},
+  ["b1",["img:b1"]],["b2",["img:fig_bedroom"]],["b4",["img:footprints"]],["b5|0.8",["img:b5"]],["b6",["img:b6"]],["b7",["img:lantern_stairs"]],["b7b",["img:fig_attic"]],["b9|1.0",["img:b9"]],
+  {"id":"o_hkspuren","text":"Was danach geschah – die ganze Geschichte auf unserem Kanal.","shots":["img:fig_forest"]}]}}

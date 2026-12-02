@@ -1,0 +1,908 @@
+{
+ "pratt": [
+  {
+   "title": "File:Bryce Dallas Howard & Chris Pratt 2.jpg",
+   "w": 1072,
+   "h": 900,
+   "lic": "CC BY 3.0",
+   "artist": "MTV International",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Bryce_Dallas_Howard_%26_Chris_Pratt_2.jpg/960px-Bryce_Dallas_Howard_%26_Chris_Pratt_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt & Zoe Saldana (28046741463).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chris_Pratt_%26_Zoe_Saldana_%2828046741463%29.jpg/960px-Chris_Pratt_%26_Zoe_Saldana_%2828046741463%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt & Zoe Saldana (28556019932).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Chris_Pratt_%26_Zoe_Saldana_%2828556019932%29.jpg/960px-Chris_Pratt_%26_Zoe_Saldana_%2828556019932%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt & Zoe Saldana (28584558521).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Chris_Pratt_%26_Zoe_Saldana_%2828584558521%29.jpg/960px-Chris_Pratt_%26_Zoe_Saldana_%2828584558521%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt & Zoe Saldana (28584558521) (cropped).jpg",
+   "w": 1861,
+   "h": 2632,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Chris_Pratt_%26_Zoe_Saldana_%2828584558521%29_%28cropped%29.jpg/960px-Chris_Pratt_%26_Zoe_Saldana_%2828584558521%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (28045470154).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Chris_Pratt_%2828045470154%29.jpg/960px-Chris_Pratt_%2828045470154%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (28045470154) (cropped).jpg",
+   "w": 2195,
+   "h": 2912,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Chris_Pratt_%2828045470154%29_%28cropped%29.jpg/960px-Chris_Pratt_%2828045470154%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (28046106184) (cropped).jpg",
+   "w": 1695,
+   "h": 2265,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chris_Pratt_%2828046106184%29_%28cropped%29.jpg/960px-Chris_Pratt_%2828046106184%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (28556109022).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Chris_Pratt_%2828556109022%29.jpg/960px-Chris_Pratt_%2828556109022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (29427541570).jpg",
+   "w": 768,
+   "h": 1024,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gordon  Correll",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/05/Chris_Pratt_%2829427541570%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Chris Pratt (43004470484).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Chris_Pratt_%2843004470484%29.jpg/960px-Chris_Pratt_%2843004470484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (43672959202).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Chris_Pratt_%2843672959202%29.jpg/960px-Chris_Pratt_%2843672959202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt (43672959202) (cropped).jpg",
+   "w": 1572,
+   "h": 2130,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Chris_Pratt_%2843672959202%29_%28cropped%29.jpg/960px-Chris_Pratt_%2843672959202%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt 2009.jpg",
+   "w": 951,
+   "h": 1259,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Kristin Dos Santos",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/17/Chris_Pratt_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Chris Pratt 2018.jpg",
+   "w": 2119,
+   "h": 3178,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Chris_Pratt_2018.jpg/960px-Chris_Pratt_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt Jurassic World Fallen Kingdom Japan Premiere Red Carpet (3x4 cropped).jpg",
+   "w": 2697,
+   "h": 3590,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg/960px-Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Chris Pratt by Gage Skidmore 2.jpg",
+   "w": 2368,
+   "h": 3248,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Gage Skidmore",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Chris_Pratt_by_Gage_Skidmore_2.jpg/960px-Chris_Pratt_by_Gage_Skidmore_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (28236313397).jpg",
+   "w": 3840,
+   "h": 5760,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2828236313397%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2828236313397%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (28236800697).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2828236800697%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2828236800697%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (29233046758).jpg",
+   "w": 3840,
+   "h": 5760,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2829233046758%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2829233046758%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (41294364730).jpg",
+   "w": 3840,
+   "h": 5760,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2841294364730%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2841294364730%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (41294914620).jpg",
+   "w": 3840,
+   "h": 5760,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2841294914620%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2841294914620%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (42387425384).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2842387425384%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2842387425384%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (43055419512).jpg",
+   "w": 3840,
+   "h": 5760,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2843055419512%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2843055419512%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jurassic World Fallen Kingdom Japan Premiere Red Carpet Chris Pratt (43055419512) (further cropped).jpg",
+   "w": 1721,
+   "h": 2520,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2843055419512%29_%28further_cropped%29.jpg/960px-Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Chris_Pratt_%2843055419512%29_%28further_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Michael Rooker, Chris Pratt, Zoe Saldana, Karen Gillan & Pom Klementieff (28630918356).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Michael_Rooker%2C_Chris_Pratt%2C_Zoe_Saldana%2C_Karen_Gillan_%26_Pom_Klementieff_%2828630918356%29.jpg/960px-Michael_Rooker%2C_Chris_Pratt%2C_Zoe_Saldana%2C_Karen_Gillan_%26_Pom_Klementieff_%2828630918356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Michael Rooker, Chris Pratt & Zoe Saldana (28046813323).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Michael_Rooker%2C_Chris_Pratt_%26_Zoe_Saldana_%2828046813323%29.jpg/960px-Michael_Rooker%2C_Chris_Pratt_%26_Zoe_Saldana_%2828046813323%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Michael Rooker & Chris Pratt (28556059642).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Michael_Rooker_%26_Chris_Pratt_%2828556059642%29.jpg/960px-Michael_Rooker_%26_Chris_Pratt_%2828556059642%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Michael Rooker & Chris Pratt (28556760062).jpg",
+   "w": 5760,
+   "h": 3840,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Michael_Rooker_%26_Chris_Pratt_%2828556760062%29.jpg/960px-Michael_Rooker_%26_Chris_Pratt_%2828556760062%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "swank": [
+  {
+   "title": "File:Hilary Swank \"You're Not You\" at Opening Ceremony of the 28th Tokyo International Film Festival (22414687902).jpg",
+   "w": 4963,
+   "h": 3309,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hilary_Swank_%22You%27re_Not_You%22_at_Opening_Ceremony_of_the_28th_Tokyo_International_Film_Festival_%2822414687902%29.jpg/960px-Hilary_Swank_%22You%27re_Not_You%22_at_Opening_Ceremony_of_the_28th_Tokyo_International_Film_Festival_%2822414687902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank \"You're Not You\" at Opening Ceremony of the 28th Tokyo International Film Festival (30051419146).jpg",
+   "w": 4826,
+   "h": 3217,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Hilary_Swank_%22You%27re_Not_You%22_at_Opening_Ceremony_of_the_28th_Tokyo_International_Film_Festival_%2830051419146%29.jpg/960px-Hilary_Swank_%22You%27re_Not_You%22_at_Opening_Ceremony_of_the_28th_Tokyo_International_Film_Festival_%2830051419146%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank 2011 AA.jpg",
+   "w": 1571,
+   "h": 2759,
+   "lic": "CC BY-SA 3.0",
+   "artist": "David Torcivia at https://www.flickr.com/photos/viatorci/",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Hilary_Swank_2011_AA.jpg/960px-Hilary_Swank_2011_AA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank Life Ball 2013.jpg",
+   "w": 821,
+   "h": 1004,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/24/Hilary_Swank_Life_Ball_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Hilary Swank at 2007 Golden Globe Awards (360481303).jpg",
+   "w": 2480,
+   "h": 3296,
+   "lic": "CC BY 2.0",
+   "artist": "https://www.flickr.com/photos/joeshlabotnik/",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hilary_Swank_at_2007_Golden_Globe_Awards_%28360481303%29.jpg/960px-Hilary_Swank_at_2007_Golden_Globe_Awards_%28360481303%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank at 2008 Oscars.jpg",
+   "w": 2453,
+   "h": 2468,
+   "lic": "CC BY 2.0",
+   "artist": "Pulicciano",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Hilary_Swank_at_2008_Oscars.jpg/960px-Hilary_Swank_at_2008_Oscars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank at 28th Tokyo International Film Festival.jpg",
+   "w": 2730,
+   "h": 3309,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Hilary_Swank_at_28th_Tokyo_International_Film_Festival.jpg/960px-Hilary_Swank_at_28th_Tokyo_International_Film_Festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank at 28th Tokyo International Film Festival (cropped).jpg",
+   "w": 2730,
+   "h": 2715,
+   "lic": "CC BY 2.0",
+   "artist": "Dick Thomas Johnson from Tokyo, Japan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Hilary_Swank_at_28th_Tokyo_International_Film_Festival_%28cropped%29.jpg/960px-Hilary_Swank_at_28th_Tokyo_International_Film_Festival_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Hilary Swank at Comic Con San Diego 2006.jpg",
+   "w": 1180,
+   "h": 1587,
+   "lic": "CC BY 2.0",
+   "artist": "Lawrence Truett, aka Ltruett at en.wikipedia",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hilary_Swank_at_Comic_Con_San_Diego_2006.jpg/960px-Hilary_Swank_at_Comic_Con_San_Diego_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank 01.jpg",
+   "w": 994,
+   "h": 1325,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_01.jpg/960px-Life_Ball_2013_-_magenta_carpet_Hilary_Swank_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank 01 TFL.jpg",
+   "w": 792,
+   "h": 1056,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_01_TFL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank 03.jpg",
+   "w": 1000,
+   "h": 1500,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_03.jpg/960px-Life_Ball_2013_-_magenta_carpet_Hilary_Swank_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank 04.jpg",
+   "w": 1000,
+   "h": 1500,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_04.jpg/960px-Life_Ball_2013_-_magenta_carpet_Hilary_Swank_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank 05.jpg",
+   "w": 1740,
+   "h": 1800,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_05.jpg/960px-Life_Ball_2013_-_magenta_carpet_Hilary_Swank_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank 06.jpg",
+   "w": 1388,
+   "h": 1800,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_06.jpg/960px-Life_Ball_2013_-_magenta_carpet_Hilary_Swank_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - magenta carpet Hilary Swank Gery Keszler 01.jpg",
+   "w": 2700,
+   "h": 1800,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Life_Ball_2013_-_magenta_carpet_Hilary_Swank_Gery_Keszler_01.jpg/960px-Life_Ball_2013_-_magenta_carpet_Hilary_Swank_Gery_Keszler_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - opening show 021 Hilary Swank Desmond Richardson.jpg",
+   "w": 1800,
+   "h": 1425,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Life_Ball_2013_-_opening_show_021_Hilary_Swank_Desmond_Richardson.jpg/960px-Life_Ball_2013_-_opening_show_021_Hilary_Swank_Desmond_Richardson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - opening show 022 Hilary Swank Ruth Brauer-Kvam Cornelius Obonya.jpg",
+   "w": 1630,
+   "h": 999,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Life_Ball_2013_-_opening_show_022_Hilary_Swank_Ruth_Brauer-Kvam_Cornelius_Obonya.jpg/960px-Life_Ball_2013_-_opening_show_022_Hilary_Swank_Ruth_Brauer-Kvam_Cornelius_Obonya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - opening show 023 Hilary Swank.jpg",
+   "w": 1056,
+   "h": 1900,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Life_Ball_2013_-_opening_show_023_Hilary_Swank.jpg/960px-Life_Ball_2013_-_opening_show_023_Hilary_Swank.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Life Ball 2013 - opening show 024 Hilary Swank.jpg",
+   "w": 900,
+   "h": 1670,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Manfred Werner (Tsui)",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/de/Life_Ball_2013_-_opening_show_024_Hilary_Swank.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Michelle Obama and Hilary Swank 2011.jpg",
+   "w": 3119,
+   "h": 2670,
+   "lic": "Public domain",
+   "artist": "Chuck Kennedy",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Michelle_Obama_and_Hilary_Swank_2011.jpg/960px-Michelle_Obama_and_Hilary_Swank_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Robert Einbeck avec Hilary Swank - 2007 20.jpg",
+   "w": 944,
+   "h": 1286,
+   "lic": "CC BY-SA 4.0",
+   "artist": "Mattetnono",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/81/Robert_Einbeck_avec_Hilary_Swank_-_2007_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:What They Had with Elizabeth Chomko, Blythe Danner, Hilary Swank and Michael Shannon (46788806364).jpg",
+   "w": 1280,
+   "h": 960,
+   "lic": "CC BY 2.0",
+   "artist": "https://www.flickr.com/photos/punktoad/",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/What_They_Had_with_Elizabeth_Chomko%2C_Blythe_Danner%2C_Hilary_Swank_and_Michael_Shannon_%2846788806364%29.jpg/960px-What_They_Had_with_Elizabeth_Chomko%2C_Blythe_Danner%2C_Hilary_Swank_and_Michael_Shannon_%2846788806364%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "carrey": [
+  {
+   "title": "File:Jim-Carrey-2008.jpg",
+   "w": 2498,
+   "h": 2226,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Noemi Nuñez",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Jim-Carrey-2008.jpg/960px-Jim-Carrey-2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim-Carrey-2008 (cropped).jpg",
+   "w": 1636,
+   "h": 1800,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Noemi Nuñez",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Jim-Carrey-2008_%28cropped%29.jpg/960px-Jim-Carrey-2008_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey, 2010 (cropped).jpg",
+   "w": 1604,
+   "h": 2147,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Jean-François Gornet",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Jim_Carrey%2C_2010_%28cropped%29.jpg/960px-Jim_Carrey%2C_2010_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey.jpg",
+   "w": 2378,
+   "h": 2379,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Jean-François Gornet",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Jim_Carrey.jpg/960px-Jim_Carrey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey - Grauman's Chinese Theatre (3100300728).jpg",
+   "w": 3072,
+   "h": 2304,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Olivier Bruchez from Lausanne, Switzerland",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Jim_Carrey_-_Grauman%27s_Chinese_Theatre_%283100300728%29.jpg/960px-Jim_Carrey_-_Grauman%27s_Chinese_Theatre_%283100300728%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey 2008.jpg",
+   "w": 849,
+   "h": 1155,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Ian Smith from London, England",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Jim_Carrey_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Jim Carrey 2020.jpg",
+   "w": 1920,
+   "h": 1080,
+   "lic": "CC BY 3.0",
+   "artist": "SHOWTIME",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jim_Carrey_2020.jpg/960px-Jim_Carrey_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey 2020 (cropped2).jpg",
+   "w": 810,
+   "h": 1080,
+   "lic": "CC BY 3.0",
+   "artist": "SHOWTIME",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Jim_Carrey_2020_%28cropped2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Jim Carrey 2020 cropped.jpg",
+   "w": 3236,
+   "h": 4312,
+   "lic": "CC BY 3.0",
+   "artist": "SHOWTIME",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Jim_Carrey_2020_cropped.jpg/960px-Jim_Carrey_2020_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey Hands.jpg",
+   "w": 2816,
+   "h": 2112,
+   "lic": "CC BY-SA 2.0",
+   "artist": "garryknight",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jim_Carrey_Hands.jpg/960px-Jim_Carrey_Hands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey Star on Canada's Walk of Fame.jpg",
+   "w": 2360,
+   "h": 2199,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Tabercil",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Jim_Carrey_Star_on_Canada%27s_Walk_of_Fame.jpg/960px-Jim_Carrey_Star_on_Canada%27s_Walk_of_Fame.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey horton hears a who 2008-crop.jpg",
+   "w": 738,
+   "h": 826,
+   "lic": "CC BY 2.0",
+   "artist": "Jim_Carrey_horton_hears_a_who_2008.jpg: Jennifer\nderivative",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/af/Jim_Carrey_horton_hears_a_who_2008-crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Jim Carrey horton hears a who 2008.jpg",
+   "w": 2048,
+   "h": 1536,
+   "lic": "CC BY 2.0",
+   "artist": "Jennifer",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Jim_Carrey_horton_hears_a_who_2008.jpg/960px-Jim_Carrey_horton_hears_a_who_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey in Once Bitten.jpg",
+   "w": 1279,
+   "h": 1600,
+   "lic": "Public domain",
+   "artist": "The Samuel Goldwyn Company",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Jim_Carrey_in_Once_Bitten.jpg/960px-Jim_Carrey_in_Once_Bitten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey in Once Bitten (cropped).jpg",
+   "w": 1185,
+   "h": 1307,
+   "lic": "Public domain",
+   "artist": "The Samuel Goldwyn Company",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Jim_Carrey_in_Once_Bitten_%28cropped%29.jpg/960px-Jim_Carrey_in_Once_Bitten_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Jim Carrey star on Walk of Fame.jpg",
+   "w": 3294,
+   "h": 2484,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Tabercil",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jim_Carrey_star_on_Walk_of_Fame.jpg/960px-Jim_Carrey_star_on_Walk_of_Fame.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "stallone": [
+  {
+   "title": "File:Flickr - nicogenin - 66ème Festival de Venise (Mostra) - Sylvester Stallone (11).jpg",
+   "w": 1000,
+   "h": 1500,
+   "lic": "CC BY-SA 2.0",
+   "artist": "nicolas genin from Paris, France",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2811%29.jpg/960px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Flickr - nicogenin - 66ème Festival de Venise (Mostra) - Sylvester Stallone (13).jpg",
+   "w": 1000,
+   "h": 1500,
+   "lic": "CC BY-SA 2.0",
+   "artist": "nicolas genin from Paris, France",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2813%29.jpg/960px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Flickr - nicogenin - 66ème Festival de Venise (Mostra) - Sylvester Stallone (14).jpg",
+   "w": 1000,
+   "h": 1500,
+   "lic": "CC BY-SA 2.0",
+   "artist": "nicolas genin from Paris, France",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2814%29.jpg/960px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Flickr - nicogenin - 66ème Festival de Venise (Mostra) - Sylvester Stallone (22).jpg",
+   "w": 1500,
+   "h": 1000,
+   "lic": "CC BY-SA 2.0",
+   "artist": "nicolas genin from Paris, France",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2822%29.jpg/960px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2822%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Flickr - nicogenin - 66ème Festival de Venise (Mostra) - Sylvester Stallone (26).jpg",
+   "w": 999,
+   "h": 1500,
+   "lic": "CC BY-SA 2.0",
+   "artist": "nicolas genin from Paris, France",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2826%29.jpg/960px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%2826%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Flickr - nicogenin - 66ème Festival de Venise (Mostra) - Sylvester Stallone (9).jpg",
+   "w": 1000,
+   "h": 1500,
+   "lic": "CC BY-SA 2.0",
+   "artist": "nicolas genin from Paris, France",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%289%29.jpg/960px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_-_Sylvester_Stallone_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Holzfigur in Hope von Sylvester Stallone.jpg",
+   "w": 2252,
+   "h": 4000,
+   "lic": "CC BY-SA 4.0",
+   "artist": "VolkerStumpf",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Holzfigur_in_Hope_von_Sylvester_Stallone.jpg/960px-Holzfigur_in_Hope_von_Sylvester_Stallone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester-Stallone-2014-3.jpg",
+   "w": 1800,
+   "h": 1200,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Michael Schilling",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sylvester-Stallone-2014-3.jpg/960px-Sylvester-Stallone-2014-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone, Tessa Thompson, and Michael B. Jordan promoting Creed at the Philadelphia Art Museum.JPG",
+   "w": 1600,
+   "h": 871,
+   "lic": "CC BY 3.0",
+   "artist": "Patriarca12",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sylvester_Stallone%2C_Tessa_Thompson%2C_and_Michael_B._Jordan_promoting_Creed_at_the_Philadelphia_Art_Museum.JPG/960px-Sylvester_Stallone%2C_Tessa_Thompson%2C_and_Michael_B._Jordan_promoting_Creed_at_the_Philadelphia_Art_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone-2.gif",
+   "w": 1944,
+   "h": 2592,
+   "lic": "CC BY-SA 3.0",
+   "artist": "Sylvester_Stallone.jpg: Towpilot\nderivative work: Oxilium (t",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Sylvester_Stallone-2.gif/960px-Sylvester_Stallone-2.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone & Arnold Schwarzenegger (7588432508).jpg",
+   "w": 4752,
+   "h": 3168,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588432508%29.jpg/960px-Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588432508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone & Arnold Schwarzenegger (7588435232).jpg",
+   "w": 4752,
+   "h": 3168,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588435232%29.jpg/960px-Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588435232%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone & Arnold Schwarzenegger (7588437960).jpg",
+   "w": 3168,
+   "h": 4752,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588437960%29.jpg/960px-Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588437960%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone & Arnold Schwarzenegger (7588444810).jpg",
+   "w": 4752,
+   "h": 3168,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588444810%29.jpg/960px-Sylvester_Stallone_%26_Arnold_Schwarzenegger_%287588444810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone (1984).jpg",
+   "w": 1861,
+   "h": 3219,
+   "lic": "CC BY 2.0",
+   "artist": "Alan Light",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Sylvester_Stallone_%281984%29.jpg/960px-Sylvester_Stallone_%281984%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone (1984) 2.jpg",
+   "w": 879,
+   "h": 1534,
+   "lic": "CC BY 2.0",
+   "artist": "Alan Light",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/61/Sylvester_Stallone_%281984%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Sylvester Stallone (210269252).jpg",
+   "w": 3245,
+   "h": 2204,
+   "lic": "CC BY 2.0",
+   "artist": "Alan Light",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Sylvester_Stallone_%28210269252%29.jpg/960px-Sylvester_Stallone_%28210269252%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone (210610105) (cropped).jpg",
+   "w": 1176,
+   "h": 1700,
+   "lic": "CC BY 2.0",
+   "artist": "Alan Light",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sylvester_Stallone_%28210610105%29_%28cropped%29.jpg/960px-Sylvester_Stallone_%28210610105%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone (4840005067).jpg",
+   "w": 4752,
+   "h": 3168,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sylvester_Stallone_%284840005067%29.jpg/960px-Sylvester_Stallone_%284840005067%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone (4840654690).jpg",
+   "w": 4752,
+   "h": 3168,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gage Skidmore from Peoria, AZ, United States of America",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sylvester_Stallone_%284840654690%29.jpg/960px-Sylvester_Stallone_%284840654690%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester Stallone (4971502072).jpg",
+   "w": 3238,
+   "h": 2197,
+   "lic": "CC BY 2.0",
+   "artist": "Alan Light",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Sylvester_Stallone_%284971502072%29.jpg/960px-Sylvester_Stallone_%284971502072%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Sylvester stallone.jpg",
+   "w": 1500,
+   "h": 1062,
+   "lic": "CC BY-SA 4.0",
+   "artist": "Stacyflorida7",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Sylvester_stallone.jpg/960px-Sylvester_stallone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "oprah": [
+  {
+   "title": "File:20080903 2008 olympic medalists enter the Pritzker Pavilion stage on Oprah Winfrey Show.JPG",
+   "w": 3072,
+   "h": 2304,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/20080903_2008_olympic_medalists_enter_the_Pritzker_Pavilion_stage_on_Oprah_Winfrey_Show.JPG/960px-20080903_2008_olympic_medalists_enter_the_Pritzker_Pavilion_stage_on_Oprah_Winfrey_Show.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:20080903 Nastia Liukin responds to Oprah Winfrey.JPG",
+   "w": 3072,
+   "h": 2304,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/20080903_Nastia_Liukin_responds_to_Oprah_Winfrey.JPG/960px-20080903_Nastia_Liukin_responds_to_Oprah_Winfrey.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:20080903 Oprah Winfrey Show taping with 2008 Olympic medalists.JPG",
+   "w": 3072,
+   "h": 2304,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/20080903_Oprah_Winfrey_Show_taping_with_2008_Olympic_medalists.JPG/960px-20080903_Oprah_Winfrey_Show_taping_with_2008_Olympic_medalists.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:20080903 Oprah Winfrey and the 2008 Olympic men's volleyball team.JPG",
+   "w": 3072,
+   "h": 2304,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20080903_Oprah_Winfrey_and_the_2008_Olympic_men%27s_volleyball_team.JPG/960px-20080903_Oprah_Winfrey_and_the_2008_Olympic_men%27s_volleyball_team.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:20080903 Oprah Winfrey interviews Michael Phelps.JPG",
+   "w": 3072,
+   "h": 2039,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/20080903_Oprah_Winfrey_interviews_Michael_Phelps.JPG/960px-20080903_Oprah_Winfrey_interviews_Michael_Phelps.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:20080903 Oprah Winfrey interviews Michael Phelps (cropped).JPG",
+   "w": 1123,
+   "h": 794,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/20080903_Oprah_Winfrey_interviews_Michael_Phelps_%28cropped%29.JPG/960px-20080903_Oprah_Winfrey_interviews_Michael_Phelps_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:20080903 Oprah Winfrey with the Redeem Team.JPG",
+   "w": 3072,
+   "h": 2304,
+   "lic": "CC BY-SA 3.0",
+   "artist": "TonyTheTiger (t/c/bio/WP:CHICAGO/WP:LOTM)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/20080903_Oprah_Winfrey_with_the_Redeem_Team.JPG/960px-20080903_Oprah_Winfrey_with_the_Redeem_Team.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Howard Schultz and Oprah Winfrey.jpg",
+   "w": 796,
+   "h": 796,
+   "lic": "CC BY 3.0",
+   "artist": "SuperSoul Conversations Podcast By Oprah",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/72/Howard_Schultz_and_Oprah_Winfrey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:J. K. Rowling She was severely depressed. Oprah Winfrey enduring an often abusive childhood (24816094638).jpg",
+   "w": 4032,
+   "h": 3024,
+   "lic": "CC BY 2.0",
+   "artist": "Eric Fischer",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/J._K._Rowling_She_was_severely_depressed._Oprah_Winfrey_enduring_an_often_abusive_childhood_%2824816094638%29.jpg/960px-J._K._Rowling_She_was_severely_depressed._Oprah_Winfrey_enduring_an_often_abusive_childhood_%2824816094638%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Michelle, Oprah Winfrey and Barack Obama.jpg",
+   "w": 4368,
+   "h": 2912,
+   "lic": "CC BY-SA 2.0",
+   "artist": "vargas2040",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Michelle%2C_Oprah_Winfrey_and_Barack_Obama.jpg/960px-Michelle%2C_Oprah_Winfrey_and_Barack_Obama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey, Akosua Busia and Margaret Avery, 1986.jpg",
+   "w": 3905,
+   "h": 2624,
+   "lic": "CC BY 4.0",
+   "artist": "Iris Schneider, Los Angeles Times",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Oprah_Winfrey%2C_Akosua_Busia_and_Margaret_Avery%2C_1986.jpg/960px-Oprah_Winfrey%2C_Akosua_Busia_and_Margaret_Avery%2C_1986.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey, University of the Free.jpg",
+   "w": 1024,
+   "h": 782,
+   "lic": "CC BY 2.0",
+   "artist": "Kyle van Tonder",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Oprah_Winfrey%2C_University_of_the_Free.jpg/960px-Oprah_Winfrey%2C_University_of_the_Free.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey.jpg",
+   "w": 757,
+   "h": 1486,
+   "lic": "CC BY-SA 2.0",
+   "artist": "vargas2040, Cropped by OsamaK",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/22/Oprah_Winfrey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Oprah Winfrey 2016 (cropped).jpg",
+   "w": 957,
+   "h": 1456,
+   "lic": "Public domain",
+   "artist": "US Embassy  South Africa",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/29/Oprah_Winfrey_2016_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Oprah Winfrey October 2014.jpg",
+   "w": 2134,
+   "h": 2960,
+   "lic": "CC BY 2.0",
+   "artist": "aphrodite-in-nyc from new york city",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Oprah_Winfrey_October_2014.jpg/960px-Oprah_Winfrey_October_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey School.JPG",
+   "w": 2400,
+   "h": 1103,
+   "lic": "CC BY-SA 4.0",
+   "artist": "Andbrew.downes",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Oprah_Winfrey_School.JPG/960px-Oprah_Winfrey_School.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey and Nancy Pelosi in DC Photo By Gedalia Vera.jpg",
+   "w": 5184,
+   "h": 3456,
+   "lic": "CC BY-SA 4.0",
+   "artist": "Gedalia Vera",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Oprah_Winfrey_and_Nancy_Pelosi_in_DC_Photo_By_Gedalia_Vera.jpg/960px-Oprah_Winfrey_and_Nancy_Pelosi_in_DC_Photo_By_Gedalia_Vera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey at 2011 TCA (5334659570).jpg",
+   "w": 2448,
+   "h": 3264,
+   "lic": "CC BY 2.0",
+   "artist": "Greg Hernandez from California, CA, USA",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Oprah_Winfrey_at_2011_TCA_%285334659570%29.jpg/960px-Oprah_Winfrey_at_2011_TCA_%285334659570%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey at Obama victory, toilet visit (3005476255) (cropped1).jpg",
+   "w": 1397,
+   "h": 1362,
+   "lic": "CC BY-SA 2.0",
+   "artist": "Gavin from Dublin, Ireland",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Oprah_Winfrey_at_Obama_victory%2C_toilet_visit_%283005476255%29_%28cropped1%29.jpg/960px-Oprah_Winfrey_at_Obama_victory%2C_toilet_visit_%283005476255%29_%28cropped1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey close-up (cropped).jpg",
+   "w": 867,
+   "h": 1369,
+   "lic": "Public domain",
+   "artist": "US Embassy  South Africa",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Oprah_Winfrey_close-up_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "title": "File:Oprah Winfrey presents Sidney Poitier with the Gold Medal of the Academy of Achievement in Los Angeles in 2014.jpg",
+   "w": 2045,
+   "h": 2560,
+   "lic": "CC BY-SA 4.0",
+   "artist": "Jarc12030",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Oprah_Winfrey_presents_Sidney_Poitier_with_the_Gold_Medal_of_the_Academy_of_Achievement_in_Los_Angeles_in_2014.jpg/960px-Oprah_Winfrey_presents_Sidney_Poitier_with_the_Gold_Medal_of_the_Academy_of_Achievement_in_Los_Angeles_in_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "title": "File:Oprah Winfrey receives 2013 Presidential Medal of Freedom.jpg",
+   "w": 1100,
+   "h": 733,
+   "lic": "Public domain",
+   "artist": "Official White House Photo by Lawrence Jackson",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Oprah_Winfrey_receives_2013_Presidential_Medal_of_Freedom.jpg/960px-Oprah_Winfrey_receives_2013_Presidential_Medal_of_Freedom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ]
+}

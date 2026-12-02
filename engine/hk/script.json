@@ -1,0 +1,414 @@
+{
+"title": "Hinterkaifeck – Der Mörder, der blieb",
+"chapters": [
+{
+"id": "c0",
+"name": "Cold Open",
+"lines": [
+[
+"h1",
+"Wusstest du, dass in Bayern ein Mörder nach seiner Tat noch tagelang im Haus seiner Opfer blieb?",
+"Знаешь ли ты, что в Баварии убийца после преступления ещё несколько дней оставался в доме своих жертв?"
+],
+[
+"h2",
+"Er fütterte das Vieh. Er heizte den Ofen. Er aß ihr Brot. Und als Besucher an die Tür klopften, war er noch da.",
+"Он кормил скот. Топил печь. Ел их хлеб. И когда в дверь стучали гости, он всё ещё был там."
+],
+[
+"h3",
+"Sechs Menschen starben in dieser Nacht. Die Polizei verhörte über hundert Verdächtige. Und bis heute weiß niemand, wer es war.",
+"В ту ночь погибли шесть человек. Полиция допросила больше сотни подозреваемых. И до сих пор никто не знает, кто это был."
+],
+[
+"h4",
+"Das ist die Geschichte von Hinterkaifeck. Dem rätselhaftesten Verbrechen Deutschlands.",
+"Это история Хинтеркайфека. Самого загадочного преступления Германии."
+]
+]
+},
+{
+"id": "c1",
+"name": "Der Hof",
+"lines": [
+[
+"a1",
+"Frühjahr 1922. Oberbayern, zwischen Ingolstadt und Schrobenhausen.",
+"Весна 1922 года. Верхняя Бавария, между Ингольштадтом и Шробенхаузеном."
+],
+[
+"a2",
+"Hier, am Rand eines dunklen Waldes, steht ein einsamer Bauernhof. Die Leute nennen ihn Hinterkaifeck. Der nächste Nachbar wohnt einen halben Kilometer entfernt.",
+"Здесь, на краю тёмного леса, стоит одинокий хутор. Люди называют его Хинтеркайфек. Ближайший сосед живёт в полукилометре."
+],
+[
+"a2b",
+"Wer hier nachts schreit, den hört niemand.",
+"Если здесь кричать ночью, никто не услышит."
+],
+[
+"a3",
+"Auf dem Hof lebt die Familie Gruber. Andreas Gruber, dreiundsechzig, ein harter, verschlossener Mann. Seine Frau Cäzilia, zweiundsiebzig.",
+"На хуторе живёт семья Грубер. Андреас Грубер, 63 года, суровый и замкнутый человек. Его жена Цецилия, 72 года."
+],
+[
+"a4",
+"Ihre Tochter Viktoria, fünfunddreißig. Ihr Mann Karl ist im Ersten Weltkrieg gefallen. Und Viktorias zwei Kinder: die kleine Cäzilia, sieben Jahre alt, und der zweijährige Josef.",
+"Их дочь Виктория, 35 лет. Её муж Карл погиб на Первой мировой. И двое детей Виктории: маленькая Цецилия, семь лет, и двухлетний Йозеф."
+],
+[
+"a5",
+"Im Dorf redet man nicht gern über die Grubers. Es gibt Gerüchte über die Familie. Dunkle Gerüchte. Ein Gericht hatte Vater und Tochter Jahre zuvor sogar verurteilt.",
+"В деревне о Груберах говорить не любят. Про семью ходят слухи. Тёмные слухи. За несколько лет до этого суд даже осудил отца и дочь."
+],
+[
+"a5b",
+"Und dann ist da noch die Frage, wer eigentlich der Vater des kleinen Josef ist. Ein Nachbar behauptet, er sei es. Und nimmt es später wieder zurück.",
+"И ещё вопрос — кто на самом деле отец маленького Йозефа. Один сосед утверждает, что он. А потом отказывается от своих слов."
+],
+[
+"a6",
+"Die Grubers bleiben unter sich. Und genau das wird ihnen zum Verhängnis.",
+"Груберы держатся особняком. Именно это их и погубит."
+]
+]
+},
+{
+"id": "c2",
+"name": "Die Zeichen",
+"lines": [
+[
+"b1",
+"Im Herbst 1921 kündigt die Magd der Familie. Ganz plötzlich. Ihr Grund: Es spuke auf dem Hof.",
+"Осенью 1921 года служанка семьи внезапно увольняется. Причина: на хуторе нечисто."
+],
+[
+"b2",
+"Sie hört Schritte auf dem Dachboden. Nachts. Wenn alle im Bett liegen. Niemand nimmt sie ernst. Sie packt ihre Sachen und geht.",
+"Она слышит шаги на чердаке. Ночью. Когда все уже в постели. Никто не принимает её всерьёз. Она собирает вещи и уходит."
+],
+[
+"b3",
+"Ein halbes Jahr lang findet sich keine neue Magd. Und in dieser Zeit passieren Dinge, die sich niemand erklären kann.",
+"Полгода новую служанку найти не могут. И за это время происходят вещи, которые никто не может объяснить."
+],
+[
+"b4",
+"Ende März 1922 hat es geschneit. Eines Morgens entdeckt Andreas Gruber Fußspuren im Schnee. Sie kommen aus dem Wald und führen direkt zu seinem Hof.",
+"В конце марта 1922 года выпал снег. Однажды утром Андреас Грубер находит следы на снегу. Они выходят из леса и ведут прямо к его дому."
+],
+[
+"b5",
+"Er folgt ihnen. Aber es gibt keine Spuren, die wieder zurückführen. Wer auch immer gekommen ist – er ist nicht gegangen.",
+"Он идёт по ним. Но обратных следов нет. Кто бы ни пришёл — он не ушёл."
+],
+[
+"b6",
+"Dann verschwindet der Hausschlüssel. Am Maschinenhaus ist das Schloss aufgebrochen. Auf dem Hof liegt eine fremde Zeitung, die hier niemand gekauft hat.",
+"Потом пропадает ключ от дома. Замок на сарае с мотором взломан. Во дворе лежит чужая газета, которую здесь никто не покупал."
+],
+[
+"b7",
+"Und wieder hört der Bauer Schritte über sich auf dem Dachboden. Er steigt mit einer Laterne hinauf. Er findet nichts.",
+"И снова фермер слышит шаги над собой, на чердаке. Он поднимается с фонарём. Ничего не находит."
+],
+[
+"b7b",
+"Oder er sieht nicht genau genug hin.",
+"Или смотрит недостаточно внимательно."
+],
+[
+"b8",
+"Andreas Gruber erzählt den Nachbarn davon. Sie bieten ihm Hilfe an. Ein paar Männer, ein Gewehr. Doch Gruber lehnt ab. Er habe keine Angst.",
+"Андреас Грубер рассказывает об этом соседям. Те предлагают помощь. Пару мужчин, ружьё. Но Грубер отказывается. Он, мол, не боится."
+],
+[
+"b9",
+"Es ist die letzte Woche seines Lebens.",
+"Это последняя неделя его жизни."
+]
+]
+},
+{
+"id": "c3",
+"name": "Die Nacht",
+"lines": [
+[
+"n1",
+"Freitag, der 31. März 1922. Am Nachmittag kommt endlich eine neue Magd auf den Hof. Maria Baumgartner, vierundvierzig Jahre alt.",
+"Пятница, 31 марта 1922 года. Днём на хутор наконец приходит новая служанка. Мария Баумгартнер, 44 года."
+],
+[
+"n2",
+"Ihre Schwester begleitet sie bis zum Hof und verabschiedet sich am Abend. Sie ist der letzte Mensch, der die Familie lebend sieht.",
+"Сестра провожает её до хутора и вечером прощается. Она последний человек, видевший семью живой."
+],
+[
+"n3",
+"Maria Baumgartner wird nur wenige Stunden auf Hinterkaifeck leben.",
+"Мария Баумгартнер проживёт на Хинтеркайфеке всего несколько часов."
+],
+[
+"n4",
+"Was in dieser Nacht genau passiert, kann man nur aus den Spuren schließen. Wahrscheinlich wird einer nach dem anderen in den Stadel gelockt. Dort lauert jemand im Dunkeln.",
+"Что именно произошло той ночью, можно понять только по следам. Скорее всего, их по одному заманивают в сарай. Там в темноте кто-то ждёт."
+],
+[
+"n5",
+"Erst die Großeltern. Dann Viktoria. Dann die kleine Cäzilia. Danach geht der Täter ins Haus. Zur neuen Magd. Und zum kleinen Josef in seinem Kinderwagen.",
+"Сначала дедушка и бабушка. Потом Виктория. Потом маленькая Цецилия. Затем убийца идёт в дом. К новой служанке. И к маленькому Йозефу в его коляске."
+],
+[
+"n6",
+"Sechs Menschen. In einer einzigen Nacht. Und draußen merkt es niemand.",
+"Шесть человек. За одну ночь. И снаружи никто ничего не замечает."
+]
+]
+},
+{
+"id": "c4",
+"name": "Der Mörder, der blieb",
+"lines": [
+[
+"m1",
+"Und jetzt beginnt der unheimlichste Teil dieser Geschichte.",
+"А теперь начинается самая жуткая часть этой истории."
+],
+[
+"m2",
+"Der Täter flieht nicht. Er bleibt.",
+"Убийца не бежит. Он остаётся."
+],
+[
+"m3",
+"Am Wochenende sehen Nachbarn Rauch aus dem Kamin von Hinterkaifeck aufsteigen. Jemand heizt den Ofen.",
+"На выходных соседи видят дым из трубы Хинтеркайфека. Кто-то топит печь."
+],
+[
+"m4",
+"Das Vieh im Stall wird gefüttert. In der Küche fehlt Brot, jemand hat Fleisch gegessen. Und der Hund ist im Stall angebunden.",
+"Скот в хлеву накормлен. На кухне не хватает хлеба, кто-то ел мясо. А собака привязана в хлеву."
+],
+[
+"m5",
+"Am Samstag fehlt die kleine Cäzilia in der Schule. Ein Kaffeehändler klopft an die Tür. Niemand öffnet. Er geht weiter.",
+"В субботу маленькой Цецилии нет в школе. Торговец кофе стучит в дверь. Никто не открывает. Он уходит."
+],
+[
+"m6",
+"Am Montag kommt der Postbote. Er legt die Post ab. Niemand holt sie.",
+"В понедельник приходит почтальон. Оставляет почту. Никто её не забирает."
+],
+[
+"m7",
+"Am Dienstag repariert ein Monteur stundenlang den Motor im Maschinenhaus. Ganz allein. Er wundert sich, dass niemand von der Familie zu sehen ist.",
+"Во вторник механик несколько часов чинит мотор в сарае. Совсем один. Он удивляется, что никого из семьи не видно."
+],
+[
+"m8",
+"Was er nicht weiß: Vielleicht war er gar nicht allein.",
+"Чего он не знает: возможно, он был вовсе не один."
+],
+[
+"m9",
+"Erst am Nachmittag gehen drei Männer aus dem Dorf hinüber, um nachzusehen. Sie brechen die Stalltür auf. Und finden die Familie.",
+"Только днём трое мужчин из деревни идут проверить. Они взламывают дверь хлева. И находят семью."
+]
+]
+},
+{
+"id": "c5",
+"name": "Die Ermittlungen",
+"lines": [
+[
+"e1",
+"Die Polizei aus München übernimmt den Fall. Und sofort ist klar: Ein Raubmord war das nicht.",
+"Дело берёт полиция Мюнхена. И сразу ясно: это не ограбление."
+],
+[
+"e1b",
+"Den Fall leitet Oberinspektor Georg Reingruber, einer der erfahrensten Ermittler Bayerns. Er wird sich jahrelang an Hinterkaifeck die Zähne ausbeißen.",
+"Дело ведёт старший инспектор Георг Райнгрубер, один из самых опытных следователей Баварии. Он годами будет биться над Хинтеркайфеком."
+],
+[
+"e2",
+"Im Haus liegt Geld. Viel Geld. Der Täter hat es kaum angerührt.",
+"В доме лежат деньги. Много денег. Убийца их почти не тронул."
+],
+[
+"e2b",
+"Wer tötet sechs Menschen – und lässt das Geld liegen? Jemand, dem es um etwas ganz anderes ging.",
+"Кто убивает шестерых — и оставляет деньги? Тот, кому нужно было что-то совсем другое."
+],
+[
+"e3",
+"Die Tatwaffe findet man erst ein Jahr später. Als der Hof abgerissen wird, liegt sie versteckt im Gebälk. Eine Reuthaue. Ein Werkzeug, wie es auf jedem Hof zu finden ist.",
+"Орудие убийства находят только через год. Когда хутор сносят, оно спрятано в балках. Мотыга-корчевалка. Инструмент, который есть на каждом дворе."
+],
+[
+"e4",
+"Und dann passiert etwas, das man heute kaum glauben kann. Die Ermittler wissen nicht mehr weiter. Also schicken sie die Schädel der Opfer nach München – zu Hellsehern.",
+"А потом происходит то, во что сегодня трудно поверить. Следователи в тупике. И они отправляют черепа жертв в Мюнхен — к ясновидящим."
+],
+[
+"e5",
+"Die sollen den Mörder sehen. Sie sehen nichts. Und die Schädel gehen später im Zweiten Weltkrieg verloren.",
+"Те должны «увидеть» убийцу. Они не видят ничего. А черепа потом теряются во Вторую мировую."
+],
+[
+"e5b",
+"Am 8. April 1922 werden die sechs Toten auf dem Friedhof von Waidhofen beerdigt. Das ganze Dorf steht am Grab. Und unter ihnen, so vermuten viele bis heute, stand vielleicht auch der Mörder.",
+"8 апреля 1922 года шестерых погибших хоронят на кладбище в Вайдхофене. У могилы стоит вся деревня. И среди них, как многие думают до сих пор, возможно, стоял и убийца."
+],
+[
+"e6",
+"Eine hohe Belohnung wird ausgesetzt. Über hundert Verdächtige werden verhört. Jahrzehnte lang. Ohne Ergebnis.",
+"Назначают большую награду. Допрашивают больше сотни подозреваемых. Десятилетиями. Безрезультатно."
+]
+]
+},
+{
+"id": "c6",
+"name": "Die Verdächtigen",
+"lines": [
+[
+"v1",
+"Drei Spuren tauchen immer wieder auf.",
+"Снова и снова всплывают три версии."
+],
+[
+"v2",
+"Die erste: Lorenz Schlittenbauer. Der Nachbar. Der Mann, der behauptet hatte, der Vater des kleinen Josef zu sein.",
+"Первая: Лоренц Шлиттенбауэр. Сосед. Тот самый, кто утверждал, что он отец маленького Йозефа."
+],
+[
+"v3",
+"Schlittenbauer war einer der Männer, die die Toten fanden. Er ging allein ins Haus, während die anderen draußen warteten. Und er kannte sich auf dem Hof erstaunlich gut aus.",
+"Шлиттенбауэр был одним из тех, кто нашёл тела. Он один зашёл в дом, пока остальные ждали снаружи. И он удивительно хорошо ориентировался на хуторе."
+],
+[
+"v4",
+"Aber Beweise gab es nie. Er wurde nicht angeklagt. Bis zu seinem Tod beteuerte er seine Unschuld.",
+"Но доказательств так и не нашлось. Обвинения ему не предъявили. До самой смерти он твердил, что невиновен."
+],
+[
+"v5",
+"Die zweite Spur ist noch unheimlicher: Karl Gabriel. Viktorias Ehemann.",
+"Вторая версия ещё жутче: Карл Габриэль. Муж Виктории."
+],
+[
+"v6",
+"Er soll 1914 in Frankreich gefallen sein. Doch seine Leiche wurde nie gefunden.",
+"Считается, что он погиб в 1914 году во Франции. Но его тело так и не нашли."
+],
+[
+"v7",
+"Nach dem Zweiten Weltkrieg erzählten Soldaten aus russischer Gefangenschaft, sie hätten dort einen Mann getroffen, der sagte, er sei der Mörder von Hinterkaifeck. War es Karl Gabriel?",
+"После Второй мировой солдаты, вернувшиеся из русского плена, рассказывали, что встретили там человека, который называл себя убийцей с Хинтеркайфека. Был ли это Карл Габриэль?"
+],
+[
+"v8",
+"Und dann ist da die dritte Spur. 1951, fast dreißig Jahre nach der Tat.",
+"И есть третья версия. 1951 год, почти через тридцать лет после преступления."
+],
+[
+"v9",
+"Eine Frau meldet sich bei der Polizei. Sie sagt, ihr Bruder Adolf habe ihr auf dem Sterbebett gestanden: Er und sein Bruder Anton hätten die Familie Gruber getötet.",
+"В полицию приходит женщина. Она говорит, что её брат Адольф на смертном одре признался ей: он и его брат Антон убили семью Грубер."
+],
+[
+"v10",
+"Anton wird verhaftet. Doch Adolf ist längst tot, und Beweise gibt es keine. Nach kurzer Zeit kommt Anton wieder frei.",
+"Антона арестовывают. Но Адольф давно мёртв, а доказательств нет. Вскоре Антона отпускают."
+],
+[
+"v11",
+"Ein Geständnis, das niemand mehr überprüfen kann. Wieder eine Spur, die im Nichts endet.",
+"Признание, которое уже никто не может проверить. Ещё одна ниточка, которая обрывается в пустоте."
+],
+[
+"v12",
+"Oder war es jemand ganz anderes? Ein Fremder, der monatelang unbemerkt auf dem Dachboden lebte?",
+"Или это был кто-то совсем другой? Чужак, который месяцами незаметно жил на чердаке?"
+]
+]
+},
+{
+"id": "c6b",
+"name": "Die offenen Fragen",
+"lines": [
+[
+"q1",
+"Wenn man alle Fakten nebeneinanderlegt, bleiben Fragen, die bis heute niemand beantworten kann.",
+"Если сложить все факты, остаются вопросы, на которые до сих пор никто не ответил."
+],
+[
+"q2",
+"Erstens: Warum blieb der Täter auf dem Hof? Ein Mörder will weg. So schnell wie möglich. Dieser hier fütterte tagelang das Vieh, als wäre es sein eigenes.",
+"Первый: почему убийца остался на хуторе? Убийца хочет сбежать. Как можно быстрее. А этот несколько дней кормил скот, как свой собственный."
+],
+[
+"q3",
+"Zweitens: Warum ließ er das Geld liegen? Was wollte er wirklich auf Hinterkaifeck?",
+"Второй: почему он не взял деньги? Что ему на самом деле было нужно на Хинтеркайфеке?"
+],
+[
+"q4",
+"Drittens: Die neue Magd kam erst am Nachmittag. Wusste der Täter überhaupt, dass sie da war? Oder hat er sie von seinem Versteck aus ankommen sehen?",
+"Третий: новая служанка пришла только днём. Знал ли убийца вообще, что она там? Или он видел, как она пришла, из своего укрытия?"
+],
+[
+"q5",
+"Und viertens: Die Spuren im Schnee. Die Schritte auf dem Dachboden. Der verschwundene Schlüssel. Das alles passierte Tage vor der Tat.",
+"И четвёртый: следы на снегу. Шаги на чердаке. Пропавший ключ. Всё это было за несколько дней до убийства."
+],
+[
+"q6",
+"Das heißt: Jemand war schon da. Er beobachtete die Familie. Und die Familie wusste es.",
+"Это значит: кто-то уже был там. Он наблюдал за семьёй. И семья это знала."
+]
+]
+},
+{
+"id": "c7",
+"name": "Der Fall, der nicht stirbt",
+"lines": [
+[
+"z1",
+"Der Hof Hinterkaifeck existiert nicht mehr. 1923 wurde er abgerissen.",
+"Хутора Хинтеркайфек больше нет. В 1923 году его снесли."
+],
+[
+"z2",
+"Heute steht dort, wo er einmal war, nur ein kleines Marterl. Ein Gedenkstein am Feldrand. Die Einheimischen sagen, an diesem Ort war das Böse.",
+"Сегодня на его месте стоит лишь маленький памятный знак у края поля. Местные говорят, что на этом месте было зло."
+],
+[
+"z2b",
+"Aber vergessen hat man Hinterkaifeck nie. 2006 erscheint der Roman Tannöd, inspiriert von dem Fall. Er wird ein Bestseller. Später folgen Filme und Dokumentationen.",
+"Но Хинтеркайфек так и не забыли. В 2006 году выходит роман «Tannöd» по мотивам этого дела. Он становится бестселлером. Потом появляются фильмы и документалки."
+],
+[
+"z3",
+"2007 haben Polizeischüler den Fall noch einmal mit modernen Methoden untersucht. Sie glauben, den Täter zu kennen. Aber den Namen haben sie nie veröffentlicht. Aus Rücksicht auf die Nachkommen.",
+"В 2007 году курсанты полицейской школы заново изучили дело современными методами. Они считают, что знают убийцу. Но имя так и не опубликовали. Из уважения к потомкам."
+],
+[
+"z4",
+"Und so bleibt Hinterkaifeck, was es seit über hundert Jahren ist: ein Rätsel.",
+"И Хинтеркайфек остаётся тем, чем был больше ста лет: загадкой."
+],
+[
+"z5",
+"Fußspuren, die hinführen. Aber nicht zurück.",
+"Следы, которые ведут туда. Но не обратно."
+],
+[
+"cta",
+"Was glaubst du: Wer war der Mörder von Hinterkaifeck? Der Nachbar, der totgeglaubte Ehemann, die Brüder – oder ein Fremder? Schreib deine Theorie in die Kommentare. Und abonniere, wenn du mehr solcher Geschichten hören willst.",
+"А как думаешь ты: кто убийца с Хинтеркайфека? Сосед, «погибший» муж, братья — или чужак? Напиши свою версию в комментариях. И подпишись, если хочешь больше таких историй."
+]
+]
+}
+]
+}

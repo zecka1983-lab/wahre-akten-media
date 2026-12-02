@@ -1,0 +1,479 @@
+{
+"title": "Nosferatu – Der geklaute Dracula",
+"chapters": [
+{
+"id": "c0",
+"name": "Cold Open",
+"lines": [
+[
+"h1",
+"Wusstest du, dass dieser Film eigentlich Dracula ist – geklaut, verboten und von einem Gericht zur Vernichtung verurteilt?",
+[
+499,
+489,
+178
+]
+],
+[
+"h2",
+"Jede Kopie sollte zerstört werden. Jedes Negativ. Für immer.",
+[
+352,
+220
+]
+],
+[
+"h3",
+"Und trotzdem ist er heute, über hundert Jahre später, einer der berühmtesten Filme der Welt.",
+[
+466,
+476
+]
+],
+[
+"h4",
+"Wie konnte er überleben? Und warum war er von Anfang an ein einziger großer Diebstahl? Das ist die Geschichte von Nosferatu.",
+[
+505,
+186,
+489
+]
+]
+]
+},
+{
+"id": "c1",
+"name": "Ein Studio, ein Film",
+"lines": [
+[
+"a1",
+"Berlin, 1921. Der Erste Weltkrieg ist gerade vorbei. Deutschland ist arm, verwundet – und hungrig nach Geschichten.",
+[
+396,
+408
+]
+],
+[
+"a2",
+"Zwei Männer gründen eine Filmfirma: der Kaufmann Enrico Dieckmann und der Künstler Albin Grau. Sie nennen sie Prana Film.",
+[
+9,
+360
+]
+],
+[
+"a3",
+"Albin Grau ist kein gewöhnlicher Produzent. Er ist Okkultist. Er glaubt an Geister, Magie und geheime Mächte.",
+[
+14,
+24
+]
+],
+[
+"a4",
+"Und er erzählt eine seltsame Geschichte. Im Krieg, in Serbien, habe ihm ein alter Bauer erzählt, sein eigener Vater sei ein Vampir gewesen.",
+[
+53,
+58
+]
+],
+[
+"a5",
+"Diese Geschichte lässt Grau nicht mehr los. Er will einen Vampirfilm drehen. Den unheimlichsten, den es je gab.",
+[
+112,
+117
+]
+],
+[
+"a6",
+"Es gibt nur ein Problem: Die berühmteste Vampirgeschichte der Welt gehört schon jemand anderem.",
+[
+15
+]
+]
+]
+},
+{
+"id": "c2",
+"name": "Der geklaute Dracula",
+"lines": [
+[
+"b1",
+"1897 hatte der Ire Bram Stoker seinen Roman Dracula veröffentlicht. Ein Welterfolg.",
+[
+13,
+24
+]
+],
+[
+"b2",
+"Prana Film bräuchte die Rechte an diesem Buch. Aber sie fragen nie danach. Sie nehmen die Geschichte einfach.",
+[
+17,
+27
+]
+],
+[
+"b3",
+"Damit es nicht auffällt, ändern sie die Namen. Aus Graf Dracula wird Graf Orlok. Aus Jonathan Harker wird Thomas Hutter. Und aus London wird die erfundene Stadt Wisborg.",
+[
+167,
+1,
+360
+]
+],
+[
+"b4",
+"Die Handlung bleibt fast gleich. Ein junger Mann reist zu einem Grafen nach Transsilvanien, um ihm ein Haus zu verkaufen.",
+[
+47,
+81,
+104
+]
+],
+[
+"b5",
+"Doch der Graf ist ein Vampir. Und er hat es auf die Frau des jungen Mannes abgesehen.",
+[
+134,
+169
+]
+]
+]
+},
+{
+"id": "c2b",
+"name": "Die Symphonie des Grauens",
+"lines": [
+[
+"g1",
+"Und so geht die Geschichte. Thomas Hutter reist in die Karpaten. Die Menschen in der Gaststätte erstarren, als er den Namen Orlok sagt.",
+[
+81,
+53,
+57
+]
+],
+[
+"g2",
+"Hinter einer Brücke beginnt das Land der Phantome. Die Kutscher weigern sich weiterzufahren. Eine schwarze Kutsche holt ihn ab – viel zu schnell, wie von Geisterhand.",
+[
+97,
+113,
+117
+]
+],
+[
+"g3",
+"Im Schloss wartet der Graf. Beim Abendessen schneidet sich Hutter in den Finger. Und Orlok starrt auf das Blut.",
+[
+119,
+133,
+141
+]
+],
+[
+"g4",
+"Dann sieht der Graf ein kleines Bild von Hutters Frau Ellen. Und er kauft das Haus in Wisborg. Direkt gegenüber von ihrem.",
+[
+169,
+167
+]
+],
+[
+"g5",
+"Orlok reist übers Meer. In Särgen voller Erde. Mit ihm kommen die Ratten. Und mit den Ratten die Pest.",
+[
+218,
+286,
+351
+]
+],
+[
+"g6",
+"Einer nach dem anderen stirbt die Besatzung. Am Ende steuert ein Toter das Schiff in den Hafen.",
+[
+315,
+323,
+345
+]
+],
+[
+"g7",
+"In Wisborg beginnen die Menschen zu sterben. Särge ziehen durch die Gassen. Und jede Nacht steht der Vampir am Fenster gegenüber.",
+[
+396,
+435,
+466
+]
+],
+[
+"g8",
+"Nur eine Frau mit reinem Herzen kann ihn aufhalten. Ellen opfert sich. Sie lässt ihn herein und hält ihn bis zum Morgen fest.",
+[
+473,
+489,
+509
+]
+]
+]
+},
+{
+"id": "c3",
+"name": "Murnau",
+"lines": [
+[
+"d1",
+"Regie führt Friedrich Wilhelm Murnau. Einer der größten Regisseure seiner Zeit.",
+[
+147,
+149
+]
+],
+[
+"d2",
+"Und Murnau macht etwas, das damals kaum jemand tut: Er dreht nicht nur im Studio, sondern an echten Orten.",
+[
+87,
+88
+]
+],
+[
+"d3",
+"In den Karpaten. Auf einer echten Burg in der Slowakei. In den alten Gassen von Wismar und Lübeck.",
+[
+114,
+420,
+396
+]
+],
+[
+"d4",
+"Er lässt Szenen schneller ablaufen, damit sie unnatürlich wirken. Er zeigt einen Wald als Negativbild, wie aus einer Geisterwelt. Für 1922 ist das pure Magie.",
+[
+113,
+109,
+107
+]
+]
+]
+},
+{
+"id": "c4",
+"name": "Max Schreck",
+"lines": [
+[
+"s1",
+"Und dann ist da der Vampir selbst.",
+[
+177,
+186
+]
+],
+[
+"s2",
+"Gespielt wird Graf Orlok von Max Schreck. Ja – er hieß wirklich so. Schreck.",
+[
+167,
+178
+]
+],
+[
+"s3",
+"Glatze, Rattenzähne, lange Krallen. Orlok ist kein eleganter Verführer wie spätere Draculas. Er ist ein Monster. Eine Seuche auf zwei Beinen.",
+[
+499,
+352,
+466
+]
+],
+[
+"s4",
+"Über Schreck entstanden später die wildesten Legenden. Ein Filmkritiker behauptete sogar, einen Schauspieler namens Max Schreck habe es nie gegeben.",
+[
+189,
+472
+]
+],
+[
+"s5",
+"Der Vampir sei echt gewesen. Im Jahr 2000 wurde aus dieser Legende sogar ein Hollywood-Film.",
+[
+476,
+489
+]
+],
+[
+"s6",
+"Die Wahrheit ist weniger gruselig: Max Schreck war ein ganz normaler Theaterschauspieler. Aber diese eine Rolle machte ihn unsterblich.",
+[
+178,
+505
+]
+]
+]
+},
+{
+"id": "c5",
+"name": "Die Premiere",
+"lines": [
+[
+"p1",
+"4. März 1922. Im Marmorsaal des Berliner Zoos feiert Nosferatu Premiere. Mit Orchester, Kostümen und einem großen Fest.",
+[
+386,
+393
+]
+],
+[
+"p2",
+"Prana Film hat mehr Geld für Werbung ausgegeben als für den Film selbst.",
+[
+397,
+400
+]
+],
+[
+"p3",
+"Und die Rechnung geht nicht auf. Kurz darauf ist die Firma pleite. Nosferatu bleibt ihr einziger Film.",
+[
+410,
+414,
+435
+]
+]
+]
+},
+{
+"id": "c6",
+"name": "Die Witwe klagt",
+"lines": [
+[
+"w1",
+"Doch in London erfährt jemand von diesem deutschen Vampirfilm. Florence Stoker. Die Witwe von Bram Stoker.",
+[
+268,
+273
+]
+],
+[
+"w2",
+"Sie lebt vom Werk ihres Mannes. Und sie erkennt sofort: Das ist Dracula.",
+[
+277,
+423
+]
+],
+[
+"w3",
+"Sie klagt. Jahrelang. Gegen eine Firma, die es eigentlich gar nicht mehr gibt.",
+[
+393,
+389
+]
+],
+[
+"w4",
+"1925 fällt das Urteil in Deutschland: Alle Negative und alle Kopien von Nosferatu müssen vernichtet werden.",
+[
+352,
+219
+]
+],
+[
+"w5",
+"Der Film soll verschwinden. Als hätte es ihn nie gegeben.",
+[
+512
+]
+]
+]
+},
+{
+"id": "c7",
+"name": "Der Vampir überlebt",
+"lines": [
+[
+"x1",
+"Aber genau wie Graf Orlok lässt sich dieser Film nicht so einfach töten.",
+[
+351,
+352
+]
+],
+[
+"x2",
+"Kopien sind längst ins Ausland verkauft. Nach Frankreich, nach Amerika. Dort laufen sie weiter, oft unter neuen Titeln und mit neuen Namen.",
+[
+286,
+320,
+350
+]
+],
+[
+"x3",
+"Und so überlebt der geklaute Dracula. Kopie um Kopie. Jahrzehnt um Jahrzehnt.",
+[
+345,
+295
+]
+],
+[
+"x4",
+"Heute gilt Nosferatu als einer der wichtigsten Filme aller Zeiten. 1979 drehte Werner Herzog ein Remake mit Klaus Kinski. Und 2024 kam Nosferatu noch einmal neu ins Kino.",
+[
+489,
+491,
+466
+]
+]
+]
+},
+{
+"id": "c8",
+"name": "Tod im Sonnenlicht",
+"lines": [
+[
+"y1",
+"Und ausgerechnet dieser geklaute Film erfindet etwas, das es bei Bram Stoker nicht gab.",
+[
+466,
+472
+]
+],
+[
+"y2",
+"Bei Stoker kann Dracula auch am Tag herumlaufen. Er ist dann nur schwächer.",
+[
+365,
+367
+]
+],
+[
+"y3",
+"In Nosferatu aber gilt: Wenn das erste Sonnenlicht den Vampir trifft, ist er verloren.",
+[
+498,
+503
+]
+],
+[
+"y4",
+"Seitdem sterben Vampire in fast jedem Film im Sonnenlicht. Eine Regel, erfunden von einem Film, der eigentlich gar nicht existieren durfte.",
+[
+505,
+512
+]
+],
+[
+"cta",
+"Kanntest du die Geschichte hinter Nosferatu? Schreib es in die Kommentare. Und abonniere, wenn du mehr dunkle Geschichten hören willst.",
+[
+489
+]
+]
+]
+}
+]
+}

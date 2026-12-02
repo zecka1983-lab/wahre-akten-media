@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Bangers';src:url(fonts2/Bangers-Regular.ttf)}
+@font-face{font-family:'Anton';src:url(fonts2/1Ptgg87LROyAm0K0.ttf)}
+@font-face{font-family:'Roboto';font-weight:500;src:url(fonts2/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmT.ttf)}
+@font-face{font-family:'Roboto';font-weight:900;src:url(fonts2/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZtammT.ttf)}
+html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const W=1080,H=1920,c=document.getElementById('c').getContext('2d');const PINK='#ff3ea5',GOLD='#ffc83a',GREEN='#5fd35a';
+function T(s,x,y,font,fill,lw=10,align='center'){c.font=font;c.textAlign=align;c.textBaseline='middle';c.lineJoin='round';c.lineWidth=lw;c.strokeStyle='#000';c.strokeText(s,x,y);c.fillStyle=fill;c.fillText(s,x,y)}
+function money(v,col=GREEN,delta,Y=170){T(v,W-50,Y,'120px Bangers',col,14,'right');if(delta)T(delta,W-50,Y+105,'70px Bangers',GOLD,10,'right');
+  for(let k=0;k<6;k++){const x=W-60-(k%2)*50,y=Y+(delta?180:100)+k*55;c.beginPath();c.arc(x,y,24,0,7);c.fillStyle=GOLD;c.fill();c.lineWidth=5;c.strokeStyle='#8a5a00';c.stroke();c.fillStyle='#8a5a00';c.font='30px Bangers';c.textAlign='center';c.textBaseline='middle';c.fillText('$',x,y+2)}}
+function phone(title,msg,btn){const x=220,y=1180,w=640,h=btn?300:220;c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=30;c.fillStyle='rgba(20,20,28,.92)';c.beginPath();c.roundRect(x,y,w,h,28);c.fill();c.restore();
+  c.fillStyle=PINK;c.beginPath();c.arc(x+60,y+62,32,0,7);c.fill();T('✉',x+60,y+64,'34px Roboto','#fff',0);
+  c.font='900 30px Roboto';c.textAlign='left';c.fillStyle='#fff';c.fillText(title,x+110,y+52);c.font='500 30px Roboto';c.fillStyle='#ddd';
+  const words=msg.split(' ');let line='',yy=y+110;for(const w2 of words){if(c.measureText(line+w2).width>w-70){c.fillText(line,x+40,yy);line='';yy+=40}line+=w2+' '}c.fillText(line,x+40,yy);
+  if(btn){c.fillStyle=GREEN;c.beginPath();c.roundRect(x+40,y+h-80,250,56,16);c.fill();T(btn,x+165,y+h-52,'38px Bangers','#fff',4)}}
+function banner(a,b,y=520,col=GOLD){c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,y-110,W,220);T(a,W/2,y-15,'140px Bangers',col,16);if(b)T(b,W/2,y+80,'60px Bangers','#fff',9)}
+function label(a,b){c.save();c.translate(70,250);c.rotate(-0.04);c.font='100px Bangers';const w=c.measureText(a).width;c.fillStyle=PINK;c.fillRect(-20,-64,w+40,128);c.lineWidth=8;c.strokeStyle='#000';c.strokeRect(-20,-64,w+40,128);T(a,0,4,'100px Bangers','#fff',10,'left');if(b)T(b,6,110,'56px Bangers',GOLD,9,'left');c.restore()}
+function stat(name,from,to){const x=90,y=1420,w=900;c.fillStyle='rgba(0,0,0,.7)';c.beginPath();c.roundRect(x-30,y-80,w+60,190,20);c.fill();T(name,x,y-30,'56px Bangers','#fff',8,'left');
+  c.fillStyle='#333';c.fillRect(x,y+20,w,40);c.fillStyle=GREEN;c.fillRect(x,y+20,w*to,40);c.fillStyle='rgba(255,62,165,.6)';c.fillRect(x+w*to,y+20,w*(from-to),40);T('-30 KG',x+w,y-30,'56px Bangers',PINK,8,'right')}
+function cap(s){c.font='73px Anton';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=12;c.strokeStyle='#000';const ws=s.split(' ');const wd=ws.map(w=>c.measureText(w).width);const tot=wd.reduce((a,b)=>a+b,0)+28*(ws.length-1);let x=W/2-tot/2;
+  ws.forEach((w,i)=>{c.strokeText(w,x+wd[i]/2,1360);c.fillStyle=i===ws.length-1?PINK:"#fff";c.fillText(w,x+wd[i]/2,1360);x+=wd[i]+28})}
+const OFF={};let DY=0;function bg(im){const s=Math.max(W/im.width,H/im.height)*1.03;c.fillStyle='#1d2a12';c.fillRect(0,0,W,H);const x0=W/2-im.width*s/2,y0=H/2-im.height*s/2;window.TX=[x0,y0,im.width*s,im.height*s];c.drawImage(im,x0,y0,im.width*s,im.height*s);
+  let g=c.createLinearGradient(0,0,0,460);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,460);g=c.createLinearGradient(0,H-500,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');c.fillStyle=g;c.fillRect(0,H-500,W,500)}
+const F={
+ 0:['f1_van',()=>{money('$0','#e03b3b');label('MIT 19: IM VAN','heute: 80 Mio. $');cap('HEUTE 80 MILLIONEN')}],
+ 1:['f1_van',()=>{money('$0','#e03b3b');phone('Hawaii · Maui','Kein Geld. Keine Wohnung. Schlafplatz: alter Van am Strand.');cap('KEIN GELD KEINE WOHNUNG')}],
+ 2:['f2_waiter',()=>{money('$0','#e03b3b');phone('Neue Nachricht','Schauspielerin am Tisch 4: „Willst du in meinem Film mitspielen?“','ANNEHMEN');cap('SEINE ERSTE FILMROLLE')}],
+ 3:['f3_sidekick',()=>{label('ROLLE:','der lustige Kumpel');T('JAHRE VERGEHEN…',W/2,1450,'90px Bangers','#fff',12);cap('BIS 2014')}],
+ 4:['f4_hero',()=>{banner('OUTFIT','FREIGESCHALTET: ACTIONHELD',1000,PINK);stat('GEWICHT',1,0.72);cap('FAST DREISSIG KILO')}],
+ 5:['f5_jungle',()=>{c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,1060,W,250);T('KINOKASSE',W/2,1110,'70px Bangers','#fff',10);T('$1.670.000.000',W/2,1220,'150px Bangers',GOLD,16);cap('JURASSIC WORLD')}],
+ 6:['f5_jungle',()=>{money('$10.000.000',GREEN,'+$10.000.000',640);phone('Neuer Vertrag','Jurassic World 2 · Gage: rund 10 Mio. $ (laut Berichten)');cap('ZEHN MILLIONEN DOLLAR')}],
+ 7:['f6_wedding',()=>{banner('♥ HOCHZEIT','KATHERINE SCHWARZENEGGER · 2019',1330,PINK);cap('DIE TOCHTER VON ARNOLD')}],
+ 8:['f7_rich',()=>{money('$80.000.000',GREEN);banner('MISSION PASSED','VOM VAN NACH HOLLYWOOD',1180,GOLD);cap('ACHTZIG MILLIONEN DOLLAR')}],
+};
+const FB={f1_van:[.40,.37,.58,.50],f2_waiter:[.38,.04,.60,.22],f3_sidekick:[.37,.27,.64,.48],f4_hero:[.40,.01,.62,.18],f5_jungle:[.36,.06,.64,.29],f6_wedding:[.40,.30,.68,.53],f7_rich:[.50,.34,.64,.47]};
+window.draw=async (n,qa)=>{const [k,f]=F[n];DY=OFF[k]||0;const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='raw/'+k+'.jpg'});c.clearRect(0,0,W,H);bg(im);if(qa==='ov')c.clearRect(0,0,W,H);f();if(qa==='ov'){const b=FB[k];const [x0,y0,iw,ih]=window.TX;const d=c.getImageData(x0+b[0]*iw,y0+b[1]*ih,(b[2]-b[0])*iw,(b[3]-b[1])*ih).data;let n2=0;for(let i=3;i<d.length;i+=4)if(d[i]>20)n2++;window.HIT=n2;return}
+  c.font='500 17px Roboto';c.textAlign='center';c.fillStyle='rgba(255,255,255,.5)';c.fillText('Illustrationen: KI · Vermögen: Schätzung (Celebrity Net Worth)',W/2,H-22);if(qa){const b=FB[k];c.strokeStyle='#0f0';c.lineWidth=6;c.strokeRect(b[0]*W,b[1]*H,(b[2]-b[0])*W,(b[3]-b[1])*H)}};
+window.ready=Promise.all(['40px Bangers','40px Anton','500 20px Roboto','900 20px Roboto'].map(f=>document.fonts.load(f)));
+</script></body></html>

@@ -1,0 +1,48 @@
+{
+"kopf": {
+"lines": [
+"h1",
+"h2",
+"h3",
+"f2",
+"f4",
+"f5",
+"f8",
+"f8b",
+"f9",
+{
+"id": "o_kopf",
+"text": "Die ganze unheimliche Geschichte von Nosferatu – jetzt auf unserem Kanal.",
+"shots": [
+489
+]
+}
+]
+},
+"schreck": {
+"lines": [
+{
+"id": "k_schreck",
+"text": "Wusstest du, dass der Schauspieler dieses Vampirs wirklich Schreck hieß – und manche glaubten, er sei ein echter Vampir?",
+"shots": [
+167,
+178
+]
+},
+"s2",
+"s3|0.5",
+"s3b",
+"s4|0.6",
+"s5",
+"s5b",
+"s6|0.7",
+{
+"id": "o_schreck",
+"text": "Die ganze Geschichte von Nosferatu – auf unserem Kanal.",
+"shots": [
+489
+]
+}
+]
+}
+}
