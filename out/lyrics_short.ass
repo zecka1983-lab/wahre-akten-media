@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: K,Inter,78,&H00FFE070&,&H00FFFFFF&,&H00301020&,&H80000000&,-1,0,0,0,100,100,0,0,1,5,3,2,65,65,420,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.95,0:00:04.76,K,,0,0,0,,{\fad(120,200)}{\kf52}И {\kf44}очень {\kf90}неприлично \N{\kf88}одеты {\kf44}в {\kf58}корсет
+Dialogue: 0,0:00:04.71,0:00:08.70,K,,0,0,0,,{\fad(120,200)}{\kf120}Накрашенные {\kf90}губы {\kf10}и \N{\kf72}страсти, {\kf54}полный {\kf48}взор
+Dialogue: 0,0:00:08.65,0:00:13.08,K,,0,0,0,,{\fad(120,200)}{\kf38}Ты {\kf102}выбираешь {\kf58}тихо {\kf14}и \N{\kf82}смотришь {\kf12}мне {\kf20}в {\kf52}упор
+Dialogue: 0,0:00:14.47,0:00:17.86,K,,0,0,0,,{\fad(120,200)}{\kf78}Заряжаю {\kf74}пистолет, {\kf98}направляю \N{\kf20}на {\kf42}тебя
+Dialogue: 0,0:00:17.81,0:00:21.72,K,,0,0,0,,{\fad(120,200)}{\kf48}Мне {\kf32}не {\kf48}нужен {\kf34}твой {\kf36}ответ, \N{\kf16}я {\kf38}хочу {\kf66}спасти {\kf42}себя
+Dialogue: 0,0:00:21.67,0:00:25.76,K,,0,0,0,,{\fad(120,200)}{\kf48}Ты {\kf52}боль {\kf30}моя {\kf40}и {\kf26}страх, \N{\kf12}я {\kf32}тебе {\kf40}же {\kf22}все {\kf74}отдал
+Dialogue: 0,0:00:25.71,0:00:30.16,K,,0,0,0,,{\fad(120,200)}{\kf26}Как {\kf20}со {\kf48}мною {\kf54}вышло {\kf20}так, \N{\kf18}что {\kf20}на {\kf62}колени {\kf36}я {\kf70}упал
+Dialogue: 0,0:00:34.71,0:00:37.18,K,,0,0,0,,{\fad(120,200)}{\kf76}На {\kf66}колени \N{\kf34}я {\kf66}упал
+Dialogue: 0,0:00:37.13,0:00:45.00,K,,0,0,0,,{\fad(120,200)}{\kf170}На {\kf488}колени \N{\kf42}я {\kf68}упал
