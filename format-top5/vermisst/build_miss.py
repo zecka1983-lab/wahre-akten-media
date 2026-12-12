@@ -17,6 +17,11 @@ DOCS = {("Jim Thompson","5.png"): dict(s=(0.42,0.45), e=(0.72,0.34), z=1.10, mar
         ("лорд Люкан","5.png"):   dict(s=(0.5,0.5), e=(0.30,0.30), z=1.28, mark=(0.01,0.115,0.50,0.345)),
         ("Percy Fawcett","6.png"):dict(s=(0.5,0.50), e=(0.5,0.45), z=1.05, mark=(0.035,0.075,0.965,0.142)),
         ("Percy Fawcett","5.png"):dict(s=(0.55,0.40), e=(0.78,0.22), z=1.30, mark=(0.58,0.13,0.93,0.255))}
+CAPS = [(7.33, "VERSCHWUNDEN: GROSSBRITANNIEN"), (21.59, "VERSCHWUNDEN: NEUGUINEA"), (36.21, "VERSCHWUNDEN: MALAYSIA"),
+        (48.03, "VERSCHWUNDEN: KAMBODSCHA"), (55.99, "VERSCHWUNDEN: AMAZONAS")]
+ARROWS = {("Jim Thompson","5.png"): "ZEUGIN SAH IHN IM GARTEN", ("лорд Люкан","5.png"): "2018: NOCH AM LEBEN?",
+          ("Percy Fawcett","6.png"): "GERÜCHTE IN DER PRESSE", ("Percy Fawcett","5.png"): "LETZTER BRIEF"}
+CAPY = {}
 GLITCH = {("Michael Rockefeller","3.png"), ("Jim Thompson","3.png"), ("Sean Flynn","3.png"), ("лорд Люкан","3.png"), ("Percy Fawcett","4.png")}
 
 yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
@@ -156,7 +161,7 @@ def marker_pts(rect, seed):
             pts.append((ax + (bx - ax) * t + rs.normal(0, 0.003), ay + (by - ay) * t + rs.normal(0, 0.002)))
     return pts
 
-def overlays(fr, k, gf, bi, block_start, faces, box, brk, mark, isz):
+def overlays(fr, k, gf, bi, block_start, faces, box, brk, mark, isz, alabel=None):
     d = ImageDraw.Draw(fr, "RGBA")
     x0, y0, ww, wh = box; sx, sy = W / ww, H / wh; iw, ih = isz
     fl = [((f[0] - x0) * sx, (f[1] - y0) * sy, f[2] * sx, f[3] * sy) for f in faces[:1]]
@@ -173,8 +178,8 @@ def overlays(fr, k, gf, bi, block_start, faces, box, brk, mark, isz):
             c = GOLD + (a,)
             for (cx, cy, dx, dy) in ((l, t, 1, 1), (r, t, -1, 1), (l, b, 1, -1), (r, b, -1, -1)):
                 d.line([(cx, cy + dy * L), (cx, cy)], fill=c, width=7); d.line([(cx, cy), (cx + dx * L, cy)], fill=c, width=7)
-    if mark is not None and k >= 14:
-        pr = min(1.0, (k - 14) / 22.0)
+    if mark is not None and k >= 6:
+        pr = min(1.0, (k - 6) / 18.0)
         pts = [((px * iw - x0) * sx, (py * ih - y0) * sy) for (px, py) in marker_pts(mark, 5)]
         n = max(2, int(len(pts) * pr))
         d.line(pts[:n], fill=(225, 35, 35, 235), width=9, joint="curve")
@@ -189,6 +194,41 @@ def overlays(fr, k, gf, bi, block_start, faces, box, brk, mark, isz):
                     ys = cand; break
             TAGY[bi] = ys
         fr.paste(tg, (ox, TAGY.get(bi, 250)), tg)
+    # typewriter location caption
+    flc = [((f[0] - x0) * sx, (f[1] - y0) * sy, f[2] * sx, f[3] * sy) for f in faces]
+    for ci, (ct, ctext) in enumerate(CAPS):
+        kc = gf - round(ct * FPS)
+        if 0 <= kc < 120:
+            nch = min(len(ctext), 1 + kc * 2)
+            a = 255 if kc < 100 else max(0, 255 - (kc - 100) * 12)
+            cf = ImageFont.truetype(FONT, 36); tw_ = int(cf.getlength(ctext)) + 44; th_ = 64
+            def hit(y):
+                return any(fx - 40 < 58 + tw_ and fx + fw + 40 > 58 and fy - 40 < y + th_ and fy + fh + 40 > y for (fx, fy, fw, fh) in flc)
+            cy_ = CAPY.get(ci)
+            if cy_ is None or hit(cy_):
+                cy_ = next((c for c in (185, 1700, 1290, 1000) if not hit(c)), 185); CAPY[ci] = cy_
+            d.rectangle((58, cy_, 58 + tw_, cy_ + th_), fill=(0, 0, 0, int(150 * a / 255)))
+            d.rectangle((58, cy_, 66, cy_ + th_), fill=GOLD + (a,))
+            txt = ctext[:nch] + ("_" if (kc // 6) % 2 == 0 and nch < len(ctext) + 40 else "")
+            d.text((82, cy_ + 12), txt, font=cf, fill=(245, 236, 214, a))
+    # arrow pointing at the highlighted spot of a document
+    if mark is not None and alabel and k >= 22:
+        pr2 = min(1.0, (k - 22) / 10.0)
+        mx0, my0, mx1, my1 = [(mark[0] * iw - x0) * sx, (mark[1] * ih - y0) * sy, (mark[2] * iw - x0) * sx, (mark[3] * ih - y0) * sy]
+        px_ = min(max((mx0 + mx1) / 2, 140), W - 140); py_ = my1 + 18
+        tx_ = px_ + (110 if px_ < W / 2 else -110); ty_ = min(py_ + 300, 1120)
+        cxp, cyp = (px_ + tx_) / 2 + (70 if px_ < W / 2 else -70), (py_ + ty_) / 2
+        pts = []
+        for i in range(25):
+            u = i / 24; pts.append(((1 - u) ** 2 * tx_ + 2 * (1 - u) * u * cxp + u * u * px_, (1 - u) ** 2 * ty_ + 2 * (1 - u) * u * cyp + u * u * py_))
+        m_ = max(2, int(25 * pr2)); pp = pts[:m_]
+        d.line(pp, fill=(0, 0, 0, 235), width=26, joint="curve"); d.line(pp, fill=GOLD + (255,), width=15, joint="curve")
+        hx, hy = pp[-1]; qx, qy = pp[-2]; ang = math.atan2(hy - qy, hx - qx)
+        head = [(hx + 60 * math.cos(ang), hy + 60 * math.sin(ang)), (hx + 50 * math.cos(ang + 2.45), hy + 50 * math.sin(ang + 2.45)), (hx + 50 * math.cos(ang - 2.45), hy + 50 * math.sin(ang - 2.45))]
+        d.polygon(head, fill=GOLD + (255,), outline=(0, 0, 0, 255), width=4)
+        if pr2 > 0.6:
+            lf = ImageFont.truetype(FONT, 50); lw = int(lf.getlength(alabel))
+            d.text((min(max(tx_ - lw / 2, 30), W - lw - 30), ty_ + 20), alabel, font=lf, fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
     if (gf // 15) % 2 == 0: d.ellipse((58, 118, 84, 144), fill=(235, 30, 30, 255))
     sec = gf / FPS
     d.text((98, 112), "REC %02d:%02d" % (sec // 60, sec % 60), font=ImageFont.truetype(FONT, 34), fill=(255, 255, 255, 220))
@@ -234,11 +274,11 @@ def render(ff, im, face, faces, n, idx, f0, bi, key, block_start=False, brk=Fals
         fr = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + ww, y0 + wh))
         if block_start and k < 46:
             fr = polaroid(fr, k)
-        fr = overlays(fr, k, f0 + k, bi, block_start, faces, (x0, y0, ww, wh), brk, doc["mark"] if doc else None, (iw, ih))
+        fr = overlays(fr, k, f0 + k, bi, block_start, faces, (x0, y0, ww, wh), brk, doc["mark"] if doc else None, (iw, ih), ARROWS.get(key))
         finish(ff, fr, f0 + k, k, gl, block_start, idx)
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_miss1.mp4"], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_miss3.mp4"], stdin=subprocess.PIPE)
 # freeze-zoom of the last hook frame until block 1
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", B + "/хук/1212 (1).mp4", "-vf", "select=eq(n\\,80)", "-frames:v", "1", SP + "/hook_last.png"])
 hf = Image.open(SP + "/hook_last.png").convert("RGB")
