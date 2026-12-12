@@ -20,8 +20,8 @@ SHOTS = [
  (17.3, P("Усэйн Болт","DcL9uFEM9Cr"), 0.2, None),
  (20.76,P("Усэйн Болт","DcK-keVMibw"), 43.0, None),
  (23.5, P("бэкхем","DADi60cI2Bp"), 0.8, None),
- (26.3, P("бэкхем","DeJGoDNjSji"), 0.0, None),
- (28.8, P("бэкхем","DeJGoDNjSji"), 8.3, None),
+ (26.3, P("бэкхем","DXjDLcWAhQn"), 4.6, None),
+ (28.8, P("бэкхем","DeJGoDNjSji"), 12.4, None),
  (30.9, P("бэкхем","DX1HfmRgZFC"), 24.5, None),
  (33.0, P("бэкхем","DX1HfmRgZFC"), 19.0, None),
  (35.8, P("тайсон","C4lc-Eopu19"), 8.0, None),
@@ -40,7 +40,7 @@ SHOTS = [
  (71.8, P("Рональду","DKwhJN8t4CH"), 3.0, None),
  (73.17,f"{B}/Хук/DfYI3nXx8sD_0.mp4", 4.0, None),
 ]
-RINGS = {1: (520, 770, 190, 310), 2: (300, 780, 250, 330), 16: (230, 520, 330, 500), 21: (300, 1400, 160, 160), 22: (330, 520, 260, 400), 23: (330, 560, 300, 420)}
+RINGS = {1: (520, 770, 190, 310), 2: (300, 780, 250, 330), 16: (230, 520, 330, 500), 21: (290, 1380, 200, 190), 22: (330, 520, 260, 400)}
 GLITCH = {2, 5, 8, 11, 14, 17, 20, 23}
 
 yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
@@ -125,27 +125,22 @@ def tag_img(lbl):
 
 
 TAGY = {}
+SHOT_DX = False
 def ring_arrow(im, bb, k, n):
-    x, y, w, h = bb; cx, cy = x + w / 2, y + h / 2; r = max(w, h) * 0.62 + 22
-    a = 255 if k < n - 10 else max(0, int(255 * (n - k) / 10))
-    if a <= 0 or k < 4: return im
+    x, y, w, h = bb; cx = x + w / 2
+    if k < 10 or k > 62: return im
+    a = 255 if k < 54 else max(0, int(255 * (62 - k) / 8))
+    pa = min(1.0, (k - 10) / 8.0)
     im = im.copy(); d = ImageDraw.Draw(im, "RGBA")
-    pr = min(1.0, (k - 4) / 12.0); m = max(3, int(70 * pr)); pts = []
-    for i in range(m + 1):
-        t = -1.57 + 6.9 * i / 70.0
-        rr = r * (1 + 0.035 * math.sin(3 * t + 0.7) + 0.025 * math.sin(7 * t) + 0.03 * (i / 70.0))
-        pts.append((cx + rr * math.cos(t), cy + rr * math.sin(t)))
-    d.line(pts, fill=(0, 0, 0, a), width=15, joint="curve"); d.line(pts, fill=(235, 38, 38, a), width=9, joint="curve")
-    if k >= 12:
-        pa = min(1.0, (k - 12) / 8.0)
-        dirx = -1 if cx > W / 2 else 1
-        tail = (cx + dirx * (r + 230), cy - (r + 200)); tail = (min(max(tail[0], 60), W - 60), max(tail[1], 160))
-        tip = (cx + dirx * r * 0.72 * 1.0, cy - r * 0.72)
-        ex = (tail[0] + (tip[0] - tail[0]) * pa, tail[1] + (tip[1] - tail[1]) * pa)
-        d.line([tail, ex], fill=(0, 0, 0, a), width=19); d.line([tail, ex], fill=(235, 38, 38, a), width=11)
-        ang = math.atan2(tip[1] - tail[1], tip[0] - tail[0])
-        head = [(ex[0] + 44 * math.cos(ang), ex[1] + 44 * math.sin(ang)), (ex[0] + 36 * math.cos(ang + 2.5), ex[1] + 36 * math.sin(ang + 2.5)), (ex[0] + 36 * math.cos(ang - 2.5), ex[1] + 36 * math.sin(ang - 2.5))]
-        d.polygon(head, fill=(235, 38, 38, a), outline=(0, 0, 0, a))
+    tip = (cx + (0.22 * w if SHOT_DX else 0), y + h * 0.04 - 14)                      # just above the top of the target
+    dirx = -1 if cx > W / 2 else 1
+    tail = (tip[0] + dirx * 190, tip[1] - 250)
+    tail = (min(max(tail[0], 70), W - 70), max(tail[1], 150))
+    ex = (tail[0] + (tip[0] - tail[0]) * pa, tail[1] + (tip[1] - tail[1]) * pa)
+    d.line([tail, ex], fill=(0, 0, 0, a), width=21); d.line([tail, ex], fill=(235, 38, 38, a), width=12)
+    ang = math.atan2(tip[1] - tail[1], tip[0] - tail[0])
+    head = [(ex[0] + 52 * math.cos(ang), ex[1] + 52 * math.sin(ang)), (ex[0] + 40 * math.cos(ang + 2.45), ex[1] + 40 * math.sin(ang + 2.45)), (ex[0] + 40 * math.cos(ang - 2.45), ex[1] + 40 * math.sin(ang - 2.45))]
+    d.polygon(head, fill=(235, 38, 38, a), outline=(0, 0, 0, a))
     return im
 
 def draw_overlays(fr, k, gf, bi, block_start, detect_bgr):
@@ -157,8 +152,8 @@ def draw_overlays(fr, k, gf, bi, block_start, detect_bgr):
         if tk == 0:
             yn.setInputSize((detect_bgr.shape[1], detect_bgr.shape[0])); _, det = yn.detect(detect_bgr)
             fl = [] if det is None else [tuple(float(v) for v in dd[:4]) for dd in det]
-            ys = 250
-            for cand in (250, 150, 1000, 1700):
+            ys = 900 if bi == 2 else 250
+            for cand in ((900,) if bi == 2 else (250, 150, 900, 1000)):
                 if all(not (fx - 60 < tg.width + 40 and fx + fw + 60 > 0 and fy - 60 < cand + tg.height and fy + fh + 60 > cand) for (fx, fy, fw, fh) in fl):
                     ys = cand; break
             TAGY[bi] = ys
@@ -184,9 +179,10 @@ def finish(ff, fr, gf, k, gl, block_start, idx):
         al = [0.55, 0.30, 0.12][k]; arr = arr * (1 - al) + 255 * al
     ff.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
 
-ONLY = int(os.environ['ONLY']) if os.environ.get('ONLY') else None
+ONLYS = [int(v) for v in os.environ['ONLY'].split(',')] if os.environ.get('ONLY') else None
+ONLY = None
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + ("/photos_ath2.mp4" if ONLY is None else f"/ath_only_{ONLY}.mp4")], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_ath5.mp4"], stdin=subprocess.PIPE)
 FS = W * H * 3
 
 blk_frames = [round(t * FPS) for t in BLK]
@@ -194,7 +190,7 @@ f0 = HOOK_F
 for idx, (tend, clip, ss, crop) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS)
     n = f1 - f0
-    if ONLY is not None and idx != ONLY:
+    if ONLYS is not None and idx not in ONLYS:
         f0 = f1; continue
     vf = (f"crop={crop[2]}:{crop[3]}:{crop[0]}:{crop[1]}," if crop else "") + f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}"
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", clip, "-t", f"{n / FPS + 0.2:.3f}", "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -213,6 +209,7 @@ for idx, (tend, clip, ss, crop) in enumerate(SHOTS):
             else:
                 okk, bb_ = trk.update(bgr_)
                 if okk: cur = tuple(float(v) for v in bb_)
+            SHOT_DX = (idx == 22)
             im = ring_arrow(im, cur, k, n)
         p = ease(k / max(1, n - 1)); z = (1.0 + 0.05 * p) * (1.0 + (0.0 if block_start else 0.06) * max(0.0, 1 - k / 7.0))
         if z > 1.0005:
