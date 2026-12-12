@@ -80,18 +80,16 @@ def glitch(arr, dx):
 _stamp_cache = {}
 def stamp_img(text):
     if text in _stamp_cache: return _stamp_cache[text]
-    f = ImageFont.truetype(FONT, 190)
+    f = ImageFont.truetype(FONT, 170)
     bb = f.getbbox(text); tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    pad = 46; w, h = tw + 2 * pad + 40, th + 2 * pad + 30
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); col = (240, 160, 40, 255)
-    d.rectangle((0, 0, w - 1, h - 1), outline=col, width=14); d.rectangle((24, 24, w - 25, h - 25), outline=col, width=5)
-    d.text((w // 2 - tw // 2 - bb[0], h // 2 - th // 2 - bb[1]), text, font=f, fill=col)
-    a = np.asarray(im.split()[3], dtype=np.float32) / 255.0
-    noise = (RNG.random(a.shape) > 0.10).astype(np.float32)
-    noise = np.asarray(Image.fromarray((noise * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4)), dtype=np.float32) / 255.0
-    a = a * np.clip(noise * 1.5, 0, 1)
-    im.putalpha(Image.fromarray((a * 235).astype(np.uint8)))
-    im = im.rotate(-7, expand=True, resample=Image.BICUBIC)
+    pad = 40; w, h = tw + 2 * pad + 40, th + 2 * pad + 30
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((3, 3, w - 4, h - 4), outline=(0, 0, 0, 255), width=22); d.rectangle((10, 10, w - 11, h - 11), outline=(255, 255, 255, 255), width=8)
+    d.rectangle((26, 26, w - 27, h - 27), outline=(0, 0, 0, 255), width=11); d.rectangle((30, 30, w - 31, h - 31), outline=(255, 255, 255, 255), width=4)
+    d.text((w // 2 - tw // 2 - bb[0], h // 2 - th // 2 - bb[1]), text, font=f, fill=(255, 255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
+    im = im.rotate(-6, expand=True, resample=Image.BICUBIC)
+    mx = 860
+    if im.width > mx: im = im.resize((mx, int(im.height * mx / im.width)), Image.LANCZOS)
     _stamp_cache[text] = im
     return im
 
@@ -99,7 +97,7 @@ def apply_stamp(fr, ks, text):
     """ks = frames since the stamp started; returns (frame, shake)"""
     if ks < 0 or ks > 52: return fr, (0, 0)
     st = stamp_img(text)
-    if ks < 5: sc = 2.6 - 1.6 * eout(ks / 5.0); al = min(1.0, (ks + 1) / 3.0)
+    if ks < 5: sc = 1.7 - 0.7 * eout(ks / 5.0); al = min(1.0, (ks + 1) / 3.0)
     else: sc = 1.0; al = 1.0 if ks < 42 else max(0.0, 1.0 - (ks - 42) / 10.0)
     w, h = int(st.width * sc), int(st.height * sc)
     s2 = st.resize((w, h), Image.BICUBIC)
@@ -167,14 +165,21 @@ def overlays(fr, k, gf, bi, block_start, faces, box, thread):
                 g = 0.20 + 0.08 * max(0, 1 - kk / 8.0)
                 l, t, r, b = fx - fw * g, fy - fh * (g + 0.08), fx + fw * (1 + g), fy + fh * (1 + g); L = fw * 0.28
                 c = (GOLD if thread == 'gold' else (235, 45, 45)) + (a,)
+                others = [o for o in fl if o != (fx, fy, fw, fh)]
+                def bad(x, y):
+                    if not (8 <= x <= W - 8 and 8 <= y <= H - 8): return True
+                    return any(o[0] - o[2] * 0.06 < x < o[0] + o[2] * 1.06 and o[1] - o[3] * 0.06 < y < o[1] + o[3] * 1.06 for o in others)
+                L = fw * 0.22
                 for (cx, cy, dx, dy) in ((l, t, 1, 1), (r, t, -1, 1), (l, b, 1, -1), (r, b, -1, -1)):
-                    d.line([(cx, cy + dy * L), (cx, cy), (cx + dx * L, cy)], fill=c, width=7)
+                    for (ex, ey) in ((cx, cy + dy * L), (cx + dx * L, cy)):
+                        if any(bad(cx + (ex - cx) * q / 6, cy + (ey - cy) * q / 6) for q in range(7)): continue
+                        d.line([(ex, ey), (cx, cy)], fill=c, width=7)
     # red thread between two faces
     if thread and len(fl) == 2 and kk >= 14:
         pr = min(1.0, (kk - 14) / 12.0); a = 255 if kk < 90 else max(0, 255 - (kk - 90) * 20)
         if a > 0:
             (ax, ay, aw, ah), (bx, by, bw_, bh_) = fl
-            P = [(ax + aw / 2, ay - ah * 0.30), (bx + bw_ / 2, by - bh_ * 0.30)]
+            P = [(ax + aw / 2, max(45, ay - ah * 0.48)), (bx + bw_ / 2, max(45, by - bh_ * 0.48))]
             col = (GOLD if thread == "gold" else (225, 35, 35)) + (a,)
             def curve(u0, u1, extra=0.0, rip=0.0):
                 pp = []
@@ -182,7 +187,7 @@ def overlays(fr, k, gf, bi, block_start, faces, box, thread):
                 for t in range(m + 1):
                     u = u0 + (u1 - u0) * t / m
                     x = P[0][0] + (P[1][0] - P[0][0]) * u
-                    y = P[0][1] + (P[1][1] - P[0][1]) * u + 0.10 * abs(P[1][0] - P[0][0]) * u * (1 - u) * 4
+                    y = P[0][1] + (P[1][1] - P[0][1]) * u - 0.12 * abs(P[1][0] - P[0][0]) * u * (1 - u) * 4
                     pp.append((x, y))
                 return pp
             def pins():
@@ -228,7 +233,6 @@ def overlays(fr, k, gf, bi, block_start, faces, box, thread):
         fr.paste(tg, (ox, TAGY.get(bi, 250)), tg)
     # progress bar + REC
     pg = gf / TOTAL
-    d.rectangle((0, 0, W, 9), fill=(0, 0, 0, 120)); d.rectangle((0, 0, int(W * pg), 9), fill=GOLD + (255,))
     if (gf // 15) % 2 == 0: d.ellipse((58, 118, 84, 144), fill=(235, 30, 30, 255))
     sec = gf / FPS
     d.text((98, 112), "REC %02d:%02d" % (sec // 60, sec % 60), font=ImageFont.truetype(FONT, 34), fill=(255, 255, 255, 220))
@@ -269,7 +273,7 @@ def render(ff, im, face, faces, n, idx, f0, bi, block_start=False, thread=None, 
         ff.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_love14.mp4"], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_love15.mp4"], stdin=subprocess.PIPE)
 frame = HOOK_F; idx = 0
 for bi, block in enumerate(PLAN):
     for i, (k, n, t0) in enumerate(block):
