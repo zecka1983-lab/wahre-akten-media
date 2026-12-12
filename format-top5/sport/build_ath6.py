@@ -41,6 +41,19 @@ SHOTS = [
  (73.17,f"{B}/Хук/DfYI3nXx8sD_0.mp4", 4.0, None),
 ]
 RINGS = {1: (520, 770, 190, 310), 2: (300, 780, 250, 330), 16: (230, 520, 330, 500), 21: (290, 1380, 200, 190), 22: (330, 520, 260, 400)}
+sys.path.insert(0, SP + "/det")
+import track as TRK
+TRACKS = {i: np.load(f"{SP}/det/t{i}.npy") for i in (1, 2, 16, 22)}
+PATCH = {0: ((860, 80, 1040, 175), None), 23: ((820, 100, 1080, 250), None), 19: ((640, 45, 1080, 235), 0.45)}
+def patch(im, idx, k, n):
+    if idx not in PATCH: return im
+    (x0, y0, x1, y1), lim = PATCH[idx]
+    if lim is not None and k > lim * n: return im
+    bl = im.crop((x0 - 40, y0 - 40, min(W, x1 + 40), y1 + 40)).filter(ImageFilter.GaussianBlur(22))
+    mask = Image.new("L", bl.size, 0); ImageDraw.Draw(mask).rectangle((40, 40, 40 + (min(W, x1) - x0), 40 + (y1 - y0)), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(14))
+    dk = Image.new("RGB", bl.size, (14, 12, 12)); bl = Image.blend(bl, dk, 0.35)
+    im = im.copy(); im.paste(bl, (x0 - 40, y0 - 40), mask); return im
 GLITCH = {2, 5, 8, 11, 14, 17, 20, 23}
 
 yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
@@ -182,7 +195,7 @@ def finish(ff, fr, gf, k, gl, block_start, idx):
 ONLYS = [int(v) for v in os.environ['ONLY'].split(',')] if os.environ.get('ONLY') else None
 ONLY = None
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_ath5.mp4"], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_ath6.mp4"], stdin=subprocess.PIPE)
 FS = W * H * 3
 
 blk_frames = [round(t * FPS) for t in BLK]
@@ -202,15 +215,10 @@ for idx, (tend, clip, ss, crop) in enumerate(SHOTS):
         if len(buf) == FS: last = buf
         elif last is None: break
         im = Image.frombuffer("RGB", (W, H), last, "raw", "RGB", 0, 1)
-        if tbb is not None:
-            bgr_ = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
-            if trk is None:
-                trk = cv2.TrackerCSRT_create(); trk.init(bgr_, tuple(int(v) for v in tbb)); cur = tbb
-            else:
-                okk, bb_ = trk.update(bgr_)
-                if okk: cur = tuple(float(v) for v in bb_)
-            SHOT_DX = (idx == 22)
-            im = ring_arrow(im, cur, k, n)
+        if idx in TRACKS and 10 <= k <= 62:
+            tr = TRACKS[idx]; a = 255 if k < 54 else max(0, int(255 * (62 - k) / 8)); a = int(a * min(1.0, (k - 9) / 5.0))
+            im = TRK.oval(im, tr[min(k, len(tr) - 1)], 1.0, a)
+        im = patch(im, idx, k, n)
         p = ease(k / max(1, n - 1)); z = (1.0 + 0.05 * p) * (1.0 + (0.0 if block_start else 0.06) * max(0.0, 1 - k / 7.0))
         if z > 1.0005:
             ww, wh = W / z, H / z
