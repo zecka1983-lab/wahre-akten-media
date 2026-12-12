@@ -1,0 +1,179 @@
+import os, math, subprocess, numpy as np, cv2
+from PIL import Image, ImageFilter, ImageDraw, ImageFont, ImageChops
+
+SP = "/tmp/claude-0/s/159616377518/scratchpad"; B = SP + "/ex2/видео"
+W, H, FPS = 1080, 1920, 30
+HOOK_F = 124
+TOTAL = round(67.16 * FPS)
+D = {"jolie": "Брэд Питт и Анджелина", "aniston": "Брэд Питт и Дженнифер", "law": "Джуд", "kristen": "Кристен", "arnold": "Арнольд", "depp": "Джонни"}
+def path(k, n):
+    d = [x for x in os.listdir(B) if x.startswith(D[k])][0]
+    f = [x for x in os.listdir(f"{B}/{d}") if x.split("_")[1] == n][0]
+    return f"{B}/{d}/{f}"
+PLAN = [
+ [("aniston","169",4.133),("aniston","247",8.0),("jolie","189",10.8),("jolie","197",14.0),("jolie","203",17.0)],
+ [("law","229",20.6),("law","197",24.0),("law","179",28.0)],
+ [("kristen","199",31.7),("kristen","209",35.2),("kristen","228",39.5)],
+ [("arnold","195",43.5),("arnold","211",46.7),("arnold","245",50.2)],
+ [("depp","243",53.6),("depp","193",57.0),("depp","258",61.0),("depp","177",64.0)],
+]
+ENDS = [20.6, 31.7, 43.5, 53.6, 67.16]
+# red date stamps: (time of the spoken word, text)
+STAMPS = [(7.92, "2005"), (24.72, "2005"), (36.56, "2012"), (46.80, "25 JAHRE")]
+
+yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
+sr = cv2.dnn_superres.DnnSuperResImpl_create(); sr.readModel(SP + "/sr/FSRCNN_x4.pb"); sr.setModel("fsrcnn", 4)
+RNG = np.random.default_rng(11)
+FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf" if os.path.exists("/usr/share/fonts/opentype/inter/Inter-Black.otf") else "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+_r = np.sqrt(((_xx - W / 2) / (W / 2)) ** 2 + ((_yy - H / 2) / (H / 2)) ** 2)
+VIG = (1.0 - 0.34 * np.clip(_r - 0.30, 0, None) ** 1.6).astype(np.float32)
+
+def ease(x): return x * x * (3 - 2 * x)
+def eout(x): return 1 - (1 - x) ** 3
+
+def load(p):
+    im = Image.open(p).convert("RGB")
+    if im.width < 600:
+        a = sr.upsample(cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)); im = Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)); dsc0 = 4.0
+    bgr = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR); dsc = 1.0
+    if max(bgr.shape[:2]) > 1600: dsc = 1600 / max(bgr.shape[:2]); bgr = cv2.resize(bgr, None, fx=dsc, fy=dsc)
+    yn.setInputSize((bgr.shape[1], bgr.shape[0])); _, det = yn.detect(bgr)
+    fs = [] if det is None else [tuple(float(v) / dsc for v in d[:4]) for d in det]
+    fs = sorted(fs, key=lambda f: -f[2] * f[3])
+    if not fs: return im, (im.width * 0.5, im.height * 0.3, im.width * 0.35, im.width * 0.35)
+    sel = [fs[0]] + [f for f in fs[1:2] if f[2] * f[3] > 0.35 * fs[0][2] * fs[0][3]]
+    def un(sel):
+        x0 = min(f[0] for f in sel); y0 = min(f[1] for f in sel); x1 = max(f[0] + f[2] for f in sel); y1 = max(f[1] + f[3] for f in sel)
+        return ((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0)
+    s = max(W / im.width, H / im.height); bw = W / s
+    u = un(sel)
+    if u[2] * 1.08 > bw: u = un(sel[:1])
+    return im, u
+
+# ---------- effects ----------
+def grade(arr):
+    g = arr.mean(2, keepdims=True)
+    arr = g * 0.20 + arr * 0.80                       # slight desaturation
+    arr = (arr - 128.0) * 1.09 + 128.0                # contrast
+    arr[..., 0] += 4; arr[..., 2] -= 3                # warm highlights
+    return arr * VIG[..., None]
+
+def dust(arr):
+    for _ in range(int(RNG.integers(3, 8))):
+        x = int(RNG.integers(0, W - 6)); y = int(RNG.integers(0, H - 6)); w = int(RNG.integers(1, 4)); h = int(RNG.integers(1, 4))
+        arr[y:y + h, x:x + w] += 90
+    if RNG.random() < 0.10:                            # film scratch
+        x = int(RNG.integers(0, W - 2)); y0 = int(RNG.integers(0, H // 2)); arr[y0:y0 + int(RNG.integers(300, 900)), x:x + 1] += 45
+    return arr
+
+def glitch(arr, dx):
+    arr[..., 0] = np.roll(arr[..., 0], dx, axis=1)
+    arr[..., 2] = np.roll(arr[..., 2], -dx, axis=1)
+    band = int(RNG.integers(200, 1500)); hgt = int(RNG.integers(20, 90))
+    arr[band:band + hgt] = np.roll(arr[band:band + hgt], int(RNG.integers(-60, 60)), axis=1)
+    return arr
+
+_stamp_cache = {}
+def stamp_img(text):
+    if text in _stamp_cache: return _stamp_cache[text]
+    f = ImageFont.truetype(FONT, 190)
+    bb = f.getbbox(text); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    pad = 46; w, h = tw + 2 * pad + 40, th + 2 * pad + 30
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); col = (222, 28, 28, 255)
+    d.rectangle((0, 0, w - 1, h - 1), outline=col, width=14); d.rectangle((24, 24, w - 25, h - 25), outline=col, width=5)
+    d.text((w // 2 - tw // 2 - bb[0], h // 2 - th // 2 - bb[1]), text, font=f, fill=col)
+    a = np.asarray(im.split()[3], dtype=np.float32) / 255.0
+    noise = (RNG.random(a.shape) > 0.10).astype(np.float32)
+    noise = np.asarray(Image.fromarray((noise * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4)), dtype=np.float32) / 255.0
+    a = a * np.clip(noise * 1.5, 0, 1)
+    im.putalpha(Image.fromarray((a * 235).astype(np.uint8)))
+    im = im.rotate(-7, expand=True, resample=Image.BICUBIC)
+    _stamp_cache[text] = im
+    return im
+
+def apply_stamp(fr, ks, text):
+    """ks = frames since the stamp started; returns (frame, shake)"""
+    if ks < 0 or ks > 52: return fr, (0, 0)
+    st = stamp_img(text)
+    if ks < 5: sc = 2.6 - 1.6 * eout(ks / 5.0); al = min(1.0, (ks + 1) / 3.0)
+    else: sc = 1.0; al = 1.0 if ks < 42 else max(0.0, 1.0 - (ks - 42) / 10.0)
+    w, h = int(st.width * sc), int(st.height * sc)
+    s2 = st.resize((w, h), Image.BICUBIC)
+    if al < 1.0: s2.putalpha(s2.split()[3].point(lambda v: int(v * al)))
+    fr = fr.copy(); fr.paste(s2, (W // 2 - w // 2, 1170 - h // 2), s2)
+    shake = (int(RNG.integers(-16, 17)), int(RNG.integers(-12, 13))) if ks < 7 else (0, 0)
+    return fr, shake
+
+def polaroid(fr, k):
+    """block opener: the photo slams in as a tilted polaroid, then zooms to full screen (k = 0..45)"""
+    pad_s, pad_t, pad_b = 54, 54, 190
+    card = Image.new("RGB", (W + 2 * pad_s, H + pad_t + pad_b), (243, 239, 230)); card.paste(fr, (pad_s, pad_t))
+    bg = fr.resize((W // 10, H // 10), Image.BILINEAR).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(14))
+    bg = Image.eval(bg, lambda v: int(v * 0.30))
+    if k < 10:
+        p = eout(k / 9.0); s = 1.15 - 0.47 * p; rot = 9 - 11.5 * p; cy = H / 2 - 70 - (1 - p) * 420; sh = 1
+    elif k < 30:
+        p = (k - 10) / 19.0; s = 0.68 + 0.012 * p; rot = -2.5 + 0.8 * p; cy = H / 2 - 70; sh = 1
+    else:
+        p = ease((k - 30) / 15.0); s = 0.68 + 0.32 * p; rot = -1.7 * (1 - p); cy = (H / 2 - 70) + 70 * p; sh = 1 - p
+    cw, ch = int(card.width * s), int(card.height * s)
+    c = card.resize((cw, ch), Image.BICUBIC).convert("RGBA")
+    # soft shadow
+    shd = Image.new("RGBA", (cw, ch), (0, 0, 0, 170))
+    if abs(rot) > 0.01:
+        c = c.rotate(rot, expand=True, resample=Image.BICUBIC); shd = shd.rotate(rot, expand=True, resample=Image.BICUBIC)
+    inner_cy_off = (pad_t + H / 2 - ch / (2 * s)) * s * 0 + ((pad_t + H / 2) - (card.height / 2)) * s   # inner centre vs card centre
+    ox = W // 2 - c.width // 2; oy = int(cy - inner_cy_off - c.height / 2)
+    out = bg.copy()
+    if sh > 0.05:
+        sh_im = shd.filter(ImageFilter.GaussianBlur(22)); sh_im.putalpha(sh_im.split()[3].point(lambda v: int(v * sh)))
+        out.paste(sh_im, (ox + 26, oy + 40), sh_im)
+    out.paste(c, (ox, oy), c)
+    return out
+
+def render(ff, im, face, n, idx, f0, block_start=False):
+    iw, ih = im.size; s = max(W / iw, H / ih); bw, bh = W / s, H / s
+    fcx, fcy, fw, fh = face
+    zmax = [1.10, 1.06][idx % 2]
+    zmax = max(1.0, min(zmax, bw / (fw * 1.12), bh / (fh * 1.3)))
+    sgn = 1 if idx % 2 == 0 else -1
+    for k in range(n):
+        p = ease(k / max(1, n - 1)); z = 1.0 + (zmax - 1.0) * p
+        ww, wh = min(bw / z, iw), min(bh / z, ih)
+        lock = (z - 1.0) / max(1e-6, (zmax - 1.0)) * 0.6 + 0.4 if zmax > 1.0 else 0.6
+        cx = (iw / 2) * (1 - lock) + fcx * lock; cy = (ih / 2) * (1 - lock) + (fcy + 0.12 * wh) * lock
+        amp = 1.0 if zmax >= 1.04 else 2.2
+        cx += sgn * (p - 0.5) * 0.05 * amp * ww; cy += (0.5 - p) * 0.035 * amp * wh
+        x0 = max(0.0, min(max(cx - ww / 2, 0), iw - ww)); y0 = max(0.0, min(max(cy - wh / 2, 0), ih - wh))
+        fr = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + ww, y0 + wh))
+        if block_start and k < 46:
+            fr = polaroid(fr, k)
+        # stamps (absolute frame time)
+        shake = (0, 0)
+        for st_t, st_text in STAMPS:
+            fr, sk = apply_stamp(fr, f0 + k - round(st_t * FPS), st_text)
+            if sk != (0, 0): shake = sk
+        if shake != (0, 0): fr = ImageChops.offset(fr, shake[0], shake[1])
+        arr = np.asarray(fr, dtype=np.float32).copy()
+        arr = grade(arr)
+        arr += RNG.normal(0, 1.3, (H, W, 1)).astype(np.float32)
+        arr = dust(arr)
+        if idx > 0 and (not block_start) and k < 5:
+            arr = glitch(arr, [26, 16, 9, 4, 2][k]); al = [0.30, 0.15, 0.06, 0.02, 0][k]; arr = arr * (1 - al) + 255 * al
+        elif idx > 0 and block_start and k < 3:
+            al = [0.55, 0.30, 0.12][k]; arr = arr * (1 - al) + 255 * al
+        ff.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
+
+ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_love8.mp4"], stdin=subprocess.PIPE)
+frame = HOOK_F; idx = 0
+for bi, block in enumerate(PLAN):
+    for i, (k, n, t0) in enumerate(block):
+        t1 = block[i + 1][2] if i + 1 < len(block) else ENDS[bi]
+        f0 = frame; f1 = TOTAL if (bi == 4 and i + 1 == len(block)) else round(t1 * FPS)
+        im, face = load(path(k, n))
+        render(ff, im, face, f1 - f0, idx, f0, block_start=(i == 0)); frame = f1; idx += 1
+        print(k, n, f0, f1, flush=True)
+ff.stdin.close(); ff.wait(); print("frames", frame - HOOK_F, "expected", TOTAL - HOOK_F)
