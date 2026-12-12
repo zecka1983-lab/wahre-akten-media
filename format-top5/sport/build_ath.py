@@ -1,4 +1,4 @@
-import os, math, subprocess, numpy as np, cv2
+import os, sys, math, subprocess, numpy as np, cv2
 from PIL import Image, ImageFilter, ImageDraw, ImageFont, ImageChops
 
 SP = "/tmp/claude-0/s/159616377518/scratchpad"; B = SP + "/ex5"
@@ -40,6 +40,7 @@ SHOTS = [
  (71.8, P("Рональду","DKwhJN8t4CH"), 3.0, None),
  (73.17,f"{B}/Хук/DfYI3nXx8sD_0.mp4", 4.0, None),
 ]
+RINGS = {1: (520, 770, 190, 310), 2: (300, 780, 250, 330), 16: (230, 520, 330, 500), 21: (300, 1400, 160, 160), 22: (330, 520, 260, 400), 23: (330, 560, 300, 420)}
 GLITCH = {2, 5, 8, 11, 14, 17, 20, 23}
 
 yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
@@ -80,15 +81,15 @@ def glitch(arr, dx):
 _stamp_cache = {}
 def stamp_img(text):
     if text in _stamp_cache: return _stamp_cache[text]
-    f = ImageFont.truetype(FONT, 170)
+    f = ImageFont.truetype(FONT, 118)
     bb = f.getbbox(text); tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    pad = 40; w, h = tw + 2 * pad + 40, th + 2 * pad + 30
+    pad = 26; w, h = tw + 2 * pad + 30, th + 2 * pad + 20
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rectangle((3, 3, w - 4, h - 4), outline=(0, 0, 0, 255), width=22); d.rectangle((10, 10, w - 11, h - 11), outline=(255, 255, 255, 255), width=8)
-    d.rectangle((26, 26, w - 27, h - 27), outline=(0, 0, 0, 255), width=11); d.rectangle((30, 30, w - 31, h - 31), outline=(255, 255, 255, 255), width=4)
-    d.text((w // 2 - tw // 2 - bb[0], h // 2 - th // 2 - bb[1]), text, font=f, fill=(255, 255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
-    im = im.rotate(-6, expand=True, resample=Image.BICUBIC)
-    mx = 860
+    d.rectangle((2, 2, w - 3, h - 3), outline=(0, 0, 0, 255), width=16); d.rectangle((7, 7, w - 8, h - 8), outline=(255, 255, 255, 255), width=6)
+    d.rectangle((18, 18, w - 19, h - 19), outline=(0, 0, 0, 255), width=8); d.rectangle((21, 21, w - 22, h - 22), outline=(255, 255, 255, 255), width=3)
+    d.text((w // 2 - tw // 2 - bb[0], h // 2 - th // 2 - bb[1]), text, font=f, fill=(255, 255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+    im = im.rotate(-5, expand=True, resample=Image.BICUBIC)
+    mx = 600
     if im.width > mx: im = im.resize((mx, int(im.height * mx / im.width)), Image.LANCZOS)
     _stamp_cache[text] = im
     return im
@@ -97,12 +98,12 @@ def apply_stamp(fr, ks, text):
     """ks = frames since the stamp started; returns (frame, shake)"""
     if ks < 0 or ks > 52: return fr, (0, 0)
     st = stamp_img(text)
-    if ks < 5: sc = 1.7 - 0.7 * eout(ks / 5.0); al = min(1.0, (ks + 1) / 3.0)
+    if ks < 5: sc = 1.5 - 0.5 * eout(ks / 5.0); al = min(1.0, (ks + 1) / 3.0)
     else: sc = 1.0; al = 1.0 if ks < 42 else max(0.0, 1.0 - (ks - 42) / 10.0)
     w, h = int(st.width * sc), int(st.height * sc)
     s2 = st.resize((w, h), Image.BICUBIC)
     if al < 1.0: s2.putalpha(s2.split()[3].point(lambda v: int(v * al)))
-    fr = fr.copy(); fr.paste(s2, (W // 2 - w // 2, 1170 - h // 2), s2)
+    fr = fr.copy(); fr.paste(s2, (W // 2 - w // 2, 1130 - h // 2), s2)
     shake = (int(RNG.integers(-16, 17)), int(RNG.integers(-12, 13))) if ks < 7 else (0, 0)
     return fr, shake
 
@@ -124,6 +125,29 @@ def tag_img(lbl):
 
 
 TAGY = {}
+def ring_arrow(im, bb, k, n):
+    x, y, w, h = bb; cx, cy = x + w / 2, y + h / 2; r = max(w, h) * 0.62 + 22
+    a = 255 if k < n - 10 else max(0, int(255 * (n - k) / 10))
+    if a <= 0 or k < 4: return im
+    im = im.copy(); d = ImageDraw.Draw(im, "RGBA")
+    pr = min(1.0, (k - 4) / 12.0); m = max(3, int(70 * pr)); pts = []
+    for i in range(m + 1):
+        t = -1.57 + 6.9 * i / 70.0
+        rr = r * (1 + 0.035 * math.sin(3 * t + 0.7) + 0.025 * math.sin(7 * t) + 0.03 * (i / 70.0))
+        pts.append((cx + rr * math.cos(t), cy + rr * math.sin(t)))
+    d.line(pts, fill=(0, 0, 0, a), width=15, joint="curve"); d.line(pts, fill=(235, 38, 38, a), width=9, joint="curve")
+    if k >= 12:
+        pa = min(1.0, (k - 12) / 8.0)
+        dirx = -1 if cx > W / 2 else 1
+        tail = (cx + dirx * (r + 230), cy - (r + 200)); tail = (min(max(tail[0], 60), W - 60), max(tail[1], 160))
+        tip = (cx + dirx * r * 0.72 * 1.0, cy - r * 0.72)
+        ex = (tail[0] + (tip[0] - tail[0]) * pa, tail[1] + (tip[1] - tail[1]) * pa)
+        d.line([tail, ex], fill=(0, 0, 0, a), width=19); d.line([tail, ex], fill=(235, 38, 38, a), width=11)
+        ang = math.atan2(tip[1] - tail[1], tip[0] - tail[0])
+        head = [(ex[0] + 44 * math.cos(ang), ex[1] + 44 * math.sin(ang)), (ex[0] + 36 * math.cos(ang + 2.5), ex[1] + 36 * math.sin(ang + 2.5)), (ex[0] + 36 * math.cos(ang - 2.5), ex[1] + 36 * math.sin(ang - 2.5))]
+        d.polygon(head, fill=(235, 38, 38, a), outline=(0, 0, 0, a))
+    return im
+
 def draw_overlays(fr, k, gf, bi, block_start, detect_bgr):
     d = ImageDraw.Draw(fr, "RGBA")
     tk = k - 10
@@ -134,7 +158,7 @@ def draw_overlays(fr, k, gf, bi, block_start, detect_bgr):
             yn.setInputSize((detect_bgr.shape[1], detect_bgr.shape[0])); _, det = yn.detect(detect_bgr)
             fl = [] if det is None else [tuple(float(v) for v in dd[:4]) for dd in det]
             ys = 250
-            for cand in (250, 1290, 1700, 150, 1000):
+            for cand in (250, 150, 1000, 1700):
                 if all(not (fx - 60 < tg.width + 40 and fx + fw + 60 > 0 and fy - 60 < cand + tg.height and fy + fh + 60 > cand) for (fx, fy, fw, fh) in fl):
                     ys = cand; break
             TAGY[bi] = ys
@@ -160,24 +184,36 @@ def finish(ff, fr, gf, k, gl, block_start, idx):
         al = [0.55, 0.30, 0.12][k]; arr = arr * (1 - al) + 255 * al
     ff.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
 
+ONLY = int(os.environ['ONLY']) if os.environ.get('ONLY') else None
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + "/photos_ath1.mp4"], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", SP + ("/photos_ath2.mp4" if ONLY is None else f"/ath_only_{ONLY}.mp4")], stdin=subprocess.PIPE)
 FS = W * H * 3
+
 blk_frames = [round(t * FPS) for t in BLK]
 f0 = HOOK_F
 for idx, (tend, clip, ss, crop) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS)
     n = f1 - f0
+    if ONLY is not None and idx != ONLY:
+        f0 = f1; continue
     vf = (f"crop={crop[2]}:{crop[3]}:{crop[0]}:{crop[1]}," if crop else "") + f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}"
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", clip, "-t", f"{n / FPS + 0.2:.3f}", "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     block_start = f0 in blk_frames; bi = blk_frames.index(f0) if block_start else -1
     bi_cur = max(i for i, b in enumerate(blk_frames) if b <= f0)
-    last = None
+    last = None; trk = None; tbb = RINGS.get(idx)
     for k in range(n):
         buf = pr.stdout.read(FS)
         if len(buf) == FS: last = buf
         elif last is None: break
         im = Image.frombuffer("RGB", (W, H), last, "raw", "RGB", 0, 1)
+        if tbb is not None:
+            bgr_ = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
+            if trk is None:
+                trk = cv2.TrackerCSRT_create(); trk.init(bgr_, tuple(int(v) for v in tbb)); cur = tbb
+            else:
+                okk, bb_ = trk.update(bgr_)
+                if okk: cur = tuple(float(v) for v in bb_)
+            im = ring_arrow(im, cur, k, n)
         p = ease(k / max(1, n - 1)); z = (1.0 + 0.05 * p) * (1.0 + (0.0 if block_start else 0.06) * max(0.0, 1 - k / 7.0))
         if z > 1.0005:
             ww, wh = W / z, H / z

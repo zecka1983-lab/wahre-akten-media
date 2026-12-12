@@ -107,7 +107,9 @@ for si, (seg, text) in enumerate(zip(segs, SCRIPT)):
                 else:
                     parts.append(w)
             txt = " ".join(parts); plain = re.sub(r"\{[^}]*\}", "", txt); wpx = tw(plain)
-            if wpx > MAXW: txt = r"{\fs%d}" % int(FONT_PX * MAXW / wpx) + txt
+            if wpx > 1040 and "-" in plain:
+                txt = txt.replace("-", "-\\N"); wpx = max(tw(p_) for p_ in (plain.split("-")[0] + "-", plain.split("-")[1]))
+            if wpx > 1040: txt = r"{\fs%d}" % int(FONT_PX * 1040 / wpx) + txt
             events.append((vt(s), vt(e), txt))
 
 # close gaps inside a chunk is handled by using next word start; ensure no overlap
