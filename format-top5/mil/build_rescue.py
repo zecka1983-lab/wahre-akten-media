@@ -12,10 +12,9 @@ TAGS = [("CLINT EASTWOOD", "SCHAUSPIELER & REGISSEUR"), ("PATRICK DEMPSEY", "SCH
 HOOKP = [(0, 0, 130, 145, 'inp')]
 SHOTS = [
  (4.16, "vid", M + "/Видео/Hook/Hook.mp4", 0.0, HOOKP),
- # Clint Eastwood
- (6.4, "photo", PH(CL, "imgi_202"), 0, []), (9.2, "vid", V(CL, "Dg0owiohy1Z_0"), 0.5, []), (11.8, "vid", V(CL, "DSiOkE7DUH-_0"), 4.0, []),
- (14.4, "vid", V(CL, "DfNYrBFtGwr_0"), 10.5, []), (16.6, "photo", PH(CL, "imgi_201"), 0, []), (18.4, "vid", V(CL, "DfNYrBFtGwr_0"), 3.0, []),
- (19.80, "photo", PH(CL, "imgi_189"), 0, []),
+ # Clint Eastwood (5 smooth shots, 3-4 s each)
+ (7.0, "photo", PH(CL, "imgi_202"), 0, []), (10.8, "vid", V(CL, "Dg0owiohy1Z_0"), 0.3, []), (14.6, "vid", V(CL, "DSiOkE7DUH-_0"), 6.0, []),
+ (18.0, "vid", V(CL, "CzcWYSUPLsm_0"), 41.5, []), (19.80, "photo", PH(CL, "imgi_189"), 0, []),
  # Patrick Dempsey
  (22.2, "photo", PH(DE, "imgi_193"), 0, []), (24.8, "vid", V(DE, "DTbTiZLk1Y0_0"), 2.0, []), (27.4, "vid", V(DE, "DTbTiZLk1Y0_0"), 9.0, []),
  (30.0, "vid", V(DE, "DALYObtpU33_0"), 3.0, []), (32.6, "vid", V(DE, "DVFISazksc2_0"), 3.0, []), (34.6, "photo", PH(DE, "imgi_184"), 0, []),
@@ -34,12 +33,12 @@ SHOTS = [
  (91.5, "vid", V(FX, "DaOQD8DjQlL_0"), 1.0, [(380, 1530, 700, 1650)]), (93.0, "photo", PH(FX, "imgi_233"), 0, []), (TEND, "vid", V(FX, "DfQ46PEyH4l_0"), 7.0, []),
 ]
 # (time, text, y, x offset, angle)
-STAMPS = [(9.6, "KÄSE", 1000, -40, -4), (12.6, "HEIMLICH-MANÖVER", 1010, 30, 3), (18.4, "GERETTET", 1010, 0, -5),
+STAMPS = [(9.4, "KÄSE", 1000, -40, -4), (12.4, "HEIMLICH-MANÖVER", 1010, 30, 3), (18.4, "GERETTET", 1010, 0, -5),
           (24.6, "AUTO AUF DEM DACH", 1130, 0, -4), (30.6, "BRECHEISEN", 1150, 50, 4), (37.4, "KAUM ZU GLAUBEN", 1120, -30, -3),
           (45.0, "BLITZ!", 1130, -40, -5), (48.2, "90 JAHRE", 1130, 40, 4), (54.0, "GERETTET", 1130, 0, -4),
           (62.4, "HUBSCHRAUBER", 1000, -30, -4), (65.8, "13 JAHRE", 1000, 40, 4), (72.0, "GEFUNDEN", 1000, 0, -5),
           (77.2, "UNFALL", 1130, 40, 4), (83.0, "EINGEKLEMMT", 1130, -40, -4), (91.0, "NUR SEKUNDEN", 1000, 0, -5)]
-GLITCH = {3, 7, 11, 15, 19, 23, 27, 31, 35, 39}
+GLITCH = set()
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
 RNG = np.random.default_rng(11)
@@ -92,7 +91,7 @@ def apply_stamp(fr, ks, dur, text, y, xo, ang):
     w, h = int(st.width * sc), int(st.height * sc); s2 = st.resize((w, h), Image.BICUBIC)
     if al < 1.0: s2.putalpha(s2.split()[3].point(lambda v: int(v * al)))
     fr = fr.copy(); fr.paste(s2, (W // 2 + xo - w // 2, y - h // 2), s2)
-    return fr, ((int(RNG.integers(-14, 15)), int(RNG.integers(-10, 11))) if ks < 7 else (0, 0))
+    return fr, (0, 0)
 def faces_of(pil):
     bgr = cv2.cvtColor(np.asarray(pil), cv2.COLOR_RGB2BGR); yn.setInputSize((bgr.shape[1], bgr.shape[0])); _, dd = yn.detect(bgr)
     return [] if dd is None else [tuple(float(v) for v in x[:4]) for x in dd]
@@ -233,6 +232,7 @@ def photo_frame(bg, fg, k, n, side):
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", M + "/mil_video_full.mp4"], stdin=subprocess.PIPE)
+_st = [0] + [round(x[0] * FPS) for x in SHOTS[:-1]]; GLITCH = {_st.index(round(b * FPS)) + 1 for b in BLK}
 FS = W * H * 3; blk = [round(t * FPS) for t in BLK]
 BOUNDS = []; _f = 0
 for i_, sh_ in enumerate(SHOTS):
@@ -286,7 +286,7 @@ for idx, (tend, kind, src, ss, rects) in enumerate(SHOTS):
             elif last is None: break
             im = Image.frombuffer("RGB", (W, H), last, "raw", "RGB", 0, 1)
             p = ease(k / max(1, n - 1)); z = (1.05 - 0.05 * p) if zout else (1.0 + 0.045 * p)
-            z *= (1.0 + (0.0 if block_start else 0.05) * max(0.0, 1 - k / 7.0))
+            z *= 1.0
             if mode == "cover" and abs(z - 1) > 0.0005:
                 ww, wh = W / z, H / z; im = im.resize((W, H), Image.BICUBIC, box=((W - ww) / 2, (H - wh) / 2, (W + ww) / 2, (H + wh) / 2))
         if rects: im = patch(im, rects)
