@@ -11,6 +11,27 @@ SEGS = [
  ("Doch er lehnte ab.", 11.62, 12.36),
  ("Jordan wollte kein Produkt bewerben, das er selbst nicht aß.", 12.56, 15.64),
  ("Er wollte die Menschen nicht zum Kauf von etwas überreden, an das er selbst nicht glaubte.", 15.72, 19.80),
+ ("Platz vier Shaquille O'Neal", 19.86, 21.62),
+ ("Seiner eigenen Erzählung zufolge bot Reebok ihm einen Vertrag über 40 Millionen Dollar an.", 21.62, 27.00),
+ ("Doch eines Tages erzählte ihm eine Frau, dass sie sich teure Turnschuhe für ihre Kinder nicht leisten konnte.", 27.02, 32.30),
+ ("Shaq entschied sich daraufhin gegen den Deal und wollte stattdessen erschwingliche Schuhe für ganz normale Familien anbieten.", 32.42, 38.64),
+ ("Platz drei ZZ Top", 38.76, 40.38),
+ ("Der Band wurde eine Million Dollar für einen Werbevertrag mit Gillette angeboten.", 40.38, 44.58),
+ ("Doch es gab eine ungewöhnliche Bedingung.", 44.70, 46.60),
+ ("Die Musiker sollten ihre berühmten Bärte abrasieren.", 46.68, 49.52),
+ ("Sie lehnten ab.", 49.64, 50.26),
+ ("Ihre Bärte waren längst Teil ihrer Identität.", 50.44, 52.88),
+ ("Und für Werbegeld wollten sie ihr Markenzeichen nicht aufgeben.", 53.00, 55.98),
+ ("Platz zwei", 56.10, 56.80),
+ ("Amitabh Bachchan", 56.80, 57.94),
+ ("Der indische Schauspieler beendete seine Zusammenarbeit mit einer Pan-Massala-Marke und zahlte sein Honorar zurück,", 57.94, 64.08),
+ ("nachdem er erfahren hatte, dass sein Gesicht für die Werbung für dieses Produkt verwendet wurde.", 64.32, 68.90),
+ ("Er wollte nicht dabei helfen, ein Produkt zu bewerben, das er für gesundheitsschädlich hielt.", 68.98, 73.18),
+ ("Platz eins", 73.26, 74.20),
+ ("George Clooney", 74.20, 75.30),
+ ("Ihm wurden 35 Millionen Dollar für nur einen einzigen Drehtag für eine Fluggesellschaft angeboten.", 75.30, 81.02),
+ ("Doch nach einem Gespräch mit seiner Frau lehnte er ab.", 81.12, 83.56),
+ ("Ihm bereitete die Verbindung des Unternehmens zu einem Land Sorgen, dessen Menschenrechtsbilanz er kritisch sah.", 83.56, 89.44),
 ]
 LIMIT = float(sys.argv[1]) if len(sys.argv) > 1 else 1e9
 def wgt(w):
@@ -38,6 +59,8 @@ for si, (text, s0, s1) in enumerate(SEGS):
                 w = re.sub(r"(?<!\d)[.,;:!?„“”\"]|[.,;:!?„“”\"](?!\d)", "", words[j])
                 parts.append(r"{\c&H2828F0&}" + w + r"{\c&HFFFFFF&}" if j == wi else w)
             txt = " ".join(parts); plain = re.sub(r"\{[^}]*\}", "", txt)
+            if tw(plain) > 1040 and "-" in plain:
+                i_ = txt.rfind("-"); txt = txt[:i_ + 1] + "\\N" + txt[i_ + 1:]; plain = max(plain[:plain.rfind("-") + 1], plain[plain.rfind("-") + 1:], key=tw)
             if tw(plain) > 1040: txt = r"{\fs%d}" % int(FONT_PX * 1040 / tw(plain)) + txt
             events.append((s, e, txt))
 hdr = f"""[Script Info]
