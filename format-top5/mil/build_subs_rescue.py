@@ -60,6 +60,9 @@ for si, (text, s0, s1) in enumerate(SEGS):
                 i_ = txt.rfind("-"); txt = txt[:i_ + 1] + "\\N" + txt[i_ + 1:]; plain = max(plain[:plain.rfind("-") + 1], plain[plain.rfind("-") + 1:], key=tw)
             if tw(plain) > 1040: txt = r"{\fs%d}" % int(FONT_PX * 1040 / tw(plain)) + txt
             events.append((s, e, txt))
+events.sort()
+for i_ in range(len(events) - 1):
+    if events[i_][1] > events[i_ + 1][0]: events[i_] = (events[i_][0], events[i_ + 1][0], events[i_][2])
 hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
