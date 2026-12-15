@@ -138,15 +138,15 @@ def track(path, box, ss, n):
     x0, y0, cw, ch = box; sc = 640.0 / cw
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", path, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{x0}:{y0},fps=10,scale=640:{int(ch * sc) // 2 * 2}",
                           "-an", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
-    hh = int(ch * sc) // 2 * 2; fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, 640, 3); cs = []; ws = []; prev = (cw / 2, cw * 0.4)
+    hh = int(ch * sc) // 2 * 2; fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, 640, 3); cs = []; ws = []; bl = []; prev = (cw / 2, cw * 0.4)
     for f in fr:
         d = [b for b in detect(f) if b[3] > 0.22 * hh]; d.sort(key=lambda b: -b[2] * b[3])
         if d:
-            top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc; cur = ((ux0 + ux1) / 2, ux1 - ux0)
-        else: cur = prev
+            top = d[:2]; bl.append([(b[0] / sc, (b[0] + b[2]) / sc) for b in top]); ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc; cur = ((ux0 + ux1) / 2, ux1 - ux0)
+        else: cur = prev; bl.append(bl[-1] if bl else [])
         cs.append(cur[0]); ws.append(cur[1]); prev = cur
     if not cs: cs = [cw / 2]; ws = [cw * 0.4]
-    return np.array(cs), np.array(ws)
+    return np.array(cs), np.array(ws), bl
 def smooth_x(cs, n):
     xs = np.interp(np.arange(n) / FPS, np.arange(len(cs)) / 10.0, cs)
     k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); return np.convolve(xp, k, "valid")
@@ -199,18 +199,31 @@ def load_portrait(i):
     if abs(p.width / p.height - W / H) < 0.02: return p.resize((W, H), Image.LANCZOS)
     bgp = bgblur(p); fgp = p.resize((W, int(round(p.height * W / p.width))), Image.LANCZOS); bgp.paste(fgp, (0, (H - fgp.height) // 2)); return bgp
 PORT = {}
+_yy, _xx = np.mgrid[0:H, 0:W]; VMASK = np.clip(np.sqrt(((_xx - W / 2) / (W / 2)) ** 2 + ((_yy - H / 2) / (H / 2)) ** 2) - 0.45, 0, 1.0).astype(np.float32); VMASK = VMASK / VMASK.max()
 f0 = 0
 for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
     if ONLY is not None and idx not in ONLY: f0 = f1; continue
     bx0, by0, cw, ch = content_box(src)
-    cs_, ws_ = track(src, (bx0, by0, cw, ch), ss, n)
+    cs_, ws_, bl_ = track(src, (bx0, by0, cw, ch), ss, n)
     if mode == "cov": cwin = ch * W / H
     else: cwin = float(np.clip(1.38 * np.percentile(ws_, 85), max(864.0, 0.55 * cw), cw))
     cwin = min(cwin, cw); xs = smooth_x(cs_, n)
     wi = np.interp(np.arange(n) / FPS, np.arange(len(ws_)) / 10.0, ws_); wp = np.pad(wi, 15, mode="edge")
     wm = np.max(np.lib.stride_tricks.sliding_window_view(wp, 31), axis=1)[:n]; wk_ = np.convolve(np.pad(wm, 40, mode='edge'), np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2) / np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2).sum(), 'valid')
-    WIDE = src in (AD, SH, SA); CWK = np.clip((1.16 if WIDE else 1.06) * wk_, (0.62 if WIDE else 0.52) * cw, cw) if mode != "cov" else np.full(n, cwin)
+    WIDE = src in (AD, SH, SA, WB); flo = 0.62 if WIDE else 0.52
+    def cut_frac(f):
+        ck = np.clip(f * wk_, flo * cw, cw); bad = 0
+        for k_ in range(n):
+            bb = bl_[min(int(k_ * 10 / FPS), len(bl_) - 1)]; xc = float(xs[min(k_, len(xs) - 1)]); half = ck[k_] / 2; wx0 = min(max(xc - half, 0), cw - 2 * half); wx1 = wx0 + 2 * half
+            if any(b0 < wx0 - 0.03 * (b1 - b0) or b1 > wx1 + 0.03 * (b1 - b0) for b0, b1 in bb): bad += 1
+        return bad / n, ck
+    if mode == "cov": CWK = np.full(n, cwin)
+    else:
+        for f_ in ([1.16, 1.25, 1.35, 1.5, 1.8] if WIDE else [1.06, 1.14, 1.24, 1.36, 1.5, 1.8]):
+            cf_, CWK = cut_frac(f_)
+            if cf_ < 0.04: break
+        print("shot", idx, "factor", f_, "cut%.2f" % cf_, flush=True)
     LOWQ = src == WB
     sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
     if HOOKSTAT is None and idx == 0: HOOKSTAT = sst
@@ -224,8 +237,8 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         elif last is None: break
         src_im = Image.frombuffer("RGB", (cw, ch), last, "raw", "RGB", 0, 1)
         if cm is not None: src_im = Image.fromarray(cmatch(np.asarray(src_im), cm))
-        zA = 0.02 if WIDE else 0.045; z = 1.0 + zA * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.0 + zA * (1 - ease(k / max(1, n - 1)))
-        cw_k = min(CWK[min(k, n - 1)] / z, cw); ch_k = ch / z; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = (ch - ch_k) / 2
+        zA = 0.02 if WIDE else 0.04; z = 1.0 + zA * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.0 + zA * (1 - ease(k / max(1, n - 1)))
+        cw_k = min(CWK[min(k, n - 1)] / z, cw); ch_k = ch; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = 0
         if mode == "cov":
             im = src_im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw_k, y0 + ch_k))
         else:
@@ -234,8 +247,10 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
             im = bgblur(src_im); im.paste(fg, (0, (H - fg.height) // 2 - 40))
         if block_start and k < PN + PX:
             if bi not in PORT: PORT[bi] = load_portrait(bi)
-            pz = 1.0 + 0.07 * min(1.0, k / PN); pw = W / pz; ph = H / pz
-            pim = PORT[bi].resize((W, H), Image.BICUBIC, box=((W - pw) / 2, (H - ph) / 2 - 20 * (1 - 1 / pz) * 4, (W + pw) / 2, (H + ph) / 2 - 20 * (1 - 1 / pz) * 4))
+            e = min(1.0, k / 9.0); e = 1 - (1 - e) ** 3; pz = (1.0 + 0.07 * min(1.0, k / PN)) * (1 + 0.5 * (1 - e) ** 2); pw = W / pz; ph = H / pz
+            ox = (90 if bi % 2 == 0 else -90) * (1 - e) ** 2; ox = max(-(W - pw) / 2, min((W - pw) / 2, ox))
+            pim = PORT[bi].resize((W, H), Image.BICUBIC, box=((W - pw) / 2 - ox, (H - ph) / 2, (W + pw) / 2 - ox, (H + ph) / 2))
+            vs = 0.80 * (1 - e) ** 1.5 + 0.22; pa = np.asarray(pim, dtype=np.float32) * (1 - vs * VMASK[..., None]); pim = Image.fromarray(np.clip(pa, 0, 255).astype(np.uint8))
             im = pim if k < PN else Image.blend(pim, im, (k - PN + 1) / (PX + 1))
         if idx in PATCH: im = patch(im, PATCH[idx])
         gf = f0 + k; t = gf / FPS
