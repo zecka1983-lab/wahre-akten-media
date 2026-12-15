@@ -24,7 +24,7 @@ SHOTS = [
  (55.98, "fit", WB, 15.6), (59.88, "fit", WB, 233.2), (63.18, "fit", WB, 125.7), (66.72, "fit", WB, 85.5),
  (70.32, "fit", AD, 6.5), (74.32, "fit", AD, 10.6), (78.52, "fit", AD, 27.2), (84.0, "fit", AD, 140.6),
  (88.2, "fit", SH, 198.6), (92.6, "fit", SH, 219.7), (96.8, "fit", SH, 227.6), (100.92, "fit", SH, 489.0),
- (105.42, "fit", SA, 60.8), (108.92, "fit", SA, 97.2), (112.62, "fit", SA, 102.0), (TEND, "fit", SA, 110.3),
+ (105.42, "fit", SA, 60.8), (108.92, "fit", SA, 42.1), (112.62, "fit", SA, 102.0), (TEND, "fit", SA, 110.3),
 ]
 STAMPS = []
 GLITCH = set()
@@ -210,7 +210,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     cwin = min(cwin, cw); xs = smooth_x(cs_, n)
     wi = np.interp(np.arange(n) / FPS, np.arange(len(ws_)) / 10.0, ws_); wp = np.pad(wi, 15, mode="edge")
     wm = np.max(np.lib.stride_tricks.sliding_window_view(wp, 31), axis=1)[:n]; wk_ = np.convolve(np.pad(wm, 40, mode='edge'), np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2) / np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2).sum(), 'valid')
-    CWK = np.clip(1.12 * wk_, 0.56 * cw, cw) if mode != "cov" else np.full(n, cwin)
+    CWK = np.clip(1.06 * wk_, 0.52 * cw, cw) if mode != "cov" else np.full(n, cwin)
     LOWQ = src == WB
     sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
     if HOOKSTAT is None and idx == 0: HOOKSTAT = sst

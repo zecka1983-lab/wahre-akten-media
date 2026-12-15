@@ -98,7 +98,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     cwin = min(cwin, cw); xs = smooth_x(cs_, n)
     wi = np.interp(np.arange(n) / FPS, np.arange(len(ws_)) / 10.0, ws_); wp = np.pad(wi, 15, mode="edge")
     wm = np.max(np.lib.stride_tricks.sliding_window_view(wp, 31), axis=1)[:n]; wk_ = np.convolve(np.pad(wm, 40, mode='edge'), np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2) / np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2).sum(), 'valid')
-    CWK = np.clip(1.12 * wk_, 0.56 * cw, cw) if mode != "cov" else np.full(n, cwin)
+    CWK = np.clip(1.06 * wk_, 0.52 * cw, cw) if mode != "cov" else np.full(n, cwin)
     LOWQ = src == WB
     sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
     if HOOKSTAT is None and idx == 0: HOOKSTAT = sst
