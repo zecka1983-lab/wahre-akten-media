@@ -22,36 +22,53 @@ def content_box(path):
     x0, y0, x1, y1 = box; cw, ch = (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
     if cw * ch >= 0.97 * vw * vh: x0, y0, cw, ch = 0, 0, vw, vh
     _cb[path] = (x0, y0, cw, ch); print("box", os.path.basename(path), _cb[path], flush=True); return _cb[path]
-def track(path, box, ss, n, cwin):
+def track(path, box, ss, n):
     x0, y0, cw, ch = box; sc = 640.0 / cw
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", path, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{x0}:{y0},fps=10,scale=640:{int(ch * sc) // 2 * 2}",
                           "-an", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
-    hh = int(ch * sc) // 2 * 2; fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, 640, 3); cs = []; prev = cw / 2
+    hh = int(ch * sc) // 2 * 2; fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, 640, 3); cs = []; ws = []; prev = (cw / 2, cw * 0.4)
     for f in fr:
         d = [b for b in detect(f) if b[3] > 0.22 * hh]; d.sort(key=lambda b: -b[2] * b[3])
         if d:
-            top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc
-            if ux1 - ux0 <= cwin * 1.1: c = (ux0 + ux1) / 2
-            else: b = d[0]; c = (b[0] + b[2] / 2) / sc
-        else: c = prev
-        cs.append(c); prev = c
-    if not cs: cs = [cw / 2]
+            top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc; cur = ((ux0 + ux1) / 2, ux1 - ux0)
+        else: cur = prev
+        cs.append(cur[0]); ws.append(cur[1]); prev = cur
+    if not cs: cs = [cw / 2]; ws = [cw * 0.4]
+    return np.array(cs), np.array(ws)
+def smooth_x(cs, n):
     xs = np.interp(np.arange(n) / FPS, np.arange(len(cs)) / 10.0, cs)
-    k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); xs = np.convolve(xp, k, "valid")
-    return xs
+    k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); return np.convolve(xp, k, "valid")
+def lab_stats(img):
+    lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32).reshape(-1, 3); return lab.mean(0), lab.std(0)
+def grab(path, box, ss, t):
+    x0, y0, cw, ch = box
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{ss + t:.2f}", "-i", path, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{x0}:{y0},scale=480:-2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    hh = int(ch * 480 / cw) // 2 * 2; return np.frombuffer(r, np.uint8)[:480 * hh * 3].reshape(hh, 480, 3)
+def shot_stats(path, box, ss, dur):
+    ms = []; ss_ = []
+    for f_ in (0.15, 0.5, 0.85):
+        try: m, s = lab_stats(grab(path, box, ss, dur * f_)); ms.append(m); ss_.append(s)
+        except Exception: pass
+    return (np.mean(ms, 0), np.mean(ss_, 0)) if ms else None
+HOOKSTAT = None
+def cmatch(img, tgt, alpha=0.65):
+    lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32); m, s = tgt["src"]; tm, ts = HOOKSTAT
+    g = np.clip(ts / np.maximum(s, 1), 0.75, 1.35); out = (lab - m) * g + tm; out = lab * (1 - alpha) + out * alpha
+    return cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB)
 def bgblur(im):
     s = im.resize((135, 240), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
     return Image.blend(s, Image.new("RGB", (W, H), (8, 8, 8)), 0.30)
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", M + "/yen_video.mp4"], stdin=subprocess.PIPE)
-_st = [0] + [round(x[0] * FPS) for x in SHOTS[:-1]]; GLITCH = {_st.index(round(b * FPS)) + 1 for b in BLK}
+GLITCH = set()
 FS = lambda cw, ch: cw * ch * 3
 blk = [round(t * FPS) for t in BLK]
 BOUNDS = []; _f = 0
 for i_, sh_ in enumerate(SHOTS):
     _e = TOTAL if i_ == len(SHOTS) - 1 else round(sh_[0] * FPS); BOUNDS.append((_f, _e)); _f = _e
 STAMP_EFF = []
+GLITCH = set()
 for st_t, st_text, sy, sx, sa in STAMPS:
     sf = round(st_t * FPS); k_ = next(i for i, (b0, b1) in enumerate(BOUNDS) if b0 <= sf < b1)
     if BOUNDS[k_][1] - sf < 14 and k_ + 1 < len(BOUNDS): sf = BOUNDS[k_][1]; k_ += 1
@@ -63,10 +80,13 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
     if ONLY is not None and idx not in ONLY: f0 = f1; continue
     bx0, by0, cw, ch = content_box(src)
-    if mode == "cov": cwin = ch * W / H; s = H / ch
-    else: s = min(1.25, max(1.0, 1020.0 / ch)); cwin = W / s
-    cwin = min(cwin, cw)
-    xs = track(src, (bx0, by0, cw, ch), ss, n, cwin)
+    cs_, ws_ = track(src, (bx0, by0, cw, ch), ss, n)
+    if mode == "cov": cwin = ch * W / H
+    else: cwin = float(np.clip(1.38 * np.percentile(ws_, 85), max(864.0, 0.55 * cw), cw))
+    cwin = min(cwin, cw); xs = smooth_x(cs_, n)
+    sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
+    if HOOKSTAT is None and idx == 0: HOOKSTAT = sst
+    cm = {"src": sst} if (sst is not None and HOOKSTAT is not None and idx > 0) else None
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", src, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{bx0}:{by0},fps={FPS}",
                            "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     block_start = f0 in blk; bi = blk.index(f0) if block_start else -1; last = None
@@ -75,6 +95,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         if len(buf) == cw * ch * 3: last = buf
         elif last is None: break
         src_im = Image.frombuffer("RGB", (cw, ch), last, "raw", "RGB", 0, 1)
+        if cm is not None: src_im = Image.fromarray(cmatch(np.asarray(src_im), cm))
         z = 1.0 + 0.025 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.04 - 0.025 * ease(k / max(1, n - 1))
         cw_k = cwin / z; ch_k = ch / z; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = (ch - ch_k) / 2
         if mode == "cov":

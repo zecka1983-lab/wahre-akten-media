@@ -18,21 +18,15 @@ TAGS = [("MICHAEL WOODS", "PLATZ 7"), ("HIROYUKI IKEUCHI", "PLATZ 6 · GENERAL M
 # (end, mode, src, start)  cov = tracked full-screen crop, fit = tracked crop zoomed on blurred backdrop
 SHOTS = [
  (3.72, "cov", HK, 0.0),
- (7.12, "fit", WO, 19.6), (11.12, "fit", WO, 53.4), (14.52, "fit", WO, 107.0), (18.16, "fit", WO, 134.6),
- (21.46, "fit", MI, 66.3), (24.76, "fit", MI, 90.6), (27.76, "fit", MI, 131.1), (31.06, "fit", MI, 136.3), (34.36, "fit", MI, 145.1),
+ (7.12, "fit", WO, 19.6), (11.76, "fit", WO, 53.4), (15.16, "fit", WO, 107.0), (18.16, "fit", WO, 67.8),
+ (20.36, "fit", MI, 43.9), (22.96, "fit", MI, 46.5), (27.36, "fit", MI, 66.2), (30.56, "fit", MI, 130.9), (34.36, "fit", MI, 145.0),
  (38.64, "fit", W7, 99.3), (42.92, "fit", W7, 106.0), (47.20, "fit", W7, 115.6), (51.48, "fit", W7, 49.4),
- (56.08, "fit", WB, 15.6), (59.98, "fit", WB, 233.2), (63.28, "fit", WB, 125.7), (66.72, "fit", WB, 85.5),
+ (55.98, "fit", WB, 15.6), (59.88, "fit", WB, 233.2), (63.18, "fit", WB, 125.7), (66.72, "fit", WB, 85.5),
  (70.32, "fit", AD, 6.5), (74.32, "fit", AD, 10.6), (78.52, "fit", AD, 27.2), (84.0, "fit", AD, 140.6),
  (88.2, "fit", SH, 198.6), (92.6, "fit", SH, 219.7), (96.8, "fit", SH, 227.6), (100.92, "fit", SH, 489.0),
  (105.42, "fit", SA, 19.6), (108.92, "fit", SA, 57.3), (TEND, "fit", SA, 137.6),
 ]
-STAMPS = [(7.6, "AKROBATIK", 1130, 0, -4), (10.2, "SCHNELLE TRITTE", 1130, 20, 3), (14.8, "DURCHSCHAUT", 1130, -30, -4),
-          (20.0, "STÄRKE", 1130, 0, -4), (25.8, "KEINE CHANCE", 1130, 30, 4), (29.6, "KONTER", 1130, -30, -4), (32.4, "SIEG", 1100, 0, 4),
-          (36.6, "MESSER VS STOCK", 1130, 0, -4), (40.0, "NAHKAMPF", 1130, 40, 4), (45.2, "DISTANZ", 1130, 0, -5), (49.4, "SPANNEND", 1130, -30, 4),
-          (53.5, "TEMPO", 1130, 0, -4), (58.0, "ÜBERALL", 1130, 30, 4), (62.6, "KEINE LUFT", 1130, -30, -4), (65.4, "SIEG", 1100, 0, 4),
-          (69.0, "MILITÄR", 1130, 0, -4), (74.6, "HARTE SCHLÄGE", 1130, 30, 4), (78.0, "AUSWEICHEN", 1130, -30, -4), (82.5, "SIEG FÜR YEN", 1130, 0, 4),
-          (86.4, "BOXER TWISTER", 1130, 0, -4), (91.8, "ABSTAND", 1130, 30, 4), (95.4, "VERKÜRZT", 1130, -30, -4), (99.5, "GESCHLAGEN", 1100, 0, 5),
-          (103.3, "RUNDER TISCH", 1130, 0, -4), (108.6, "BALANCE", 1130, 30, 4), (112.4, "BEIDE", 1130, -20, -4), (114.6, "UNENTSCHIEDEN", 1100, 0, 4)]
+STAMPS = []
 GLITCH = set()
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 yn = cv2.FaceDetectorYN_create(SP + "/sr/yunet.onnx", "", (320, 320), 0.8, 0.3, 5000)
@@ -140,36 +134,53 @@ def content_box(path):
     x0, y0, x1, y1 = box; cw, ch = (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
     if cw * ch >= 0.97 * vw * vh: x0, y0, cw, ch = 0, 0, vw, vh
     _cb[path] = (x0, y0, cw, ch); print("box", os.path.basename(path), _cb[path], flush=True); return _cb[path]
-def track(path, box, ss, n, cwin):
+def track(path, box, ss, n):
     x0, y0, cw, ch = box; sc = 640.0 / cw
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", path, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{x0}:{y0},fps=10,scale=640:{int(ch * sc) // 2 * 2}",
                           "-an", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
-    hh = int(ch * sc) // 2 * 2; fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, 640, 3); cs = []; prev = cw / 2
+    hh = int(ch * sc) // 2 * 2; fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, 640, 3); cs = []; ws = []; prev = (cw / 2, cw * 0.4)
     for f in fr:
         d = [b for b in detect(f) if b[3] > 0.22 * hh]; d.sort(key=lambda b: -b[2] * b[3])
         if d:
-            top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc
-            if ux1 - ux0 <= cwin * 1.1: c = (ux0 + ux1) / 2
-            else: b = d[0]; c = (b[0] + b[2] / 2) / sc
-        else: c = prev
-        cs.append(c); prev = c
-    if not cs: cs = [cw / 2]
+            top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc; cur = ((ux0 + ux1) / 2, ux1 - ux0)
+        else: cur = prev
+        cs.append(cur[0]); ws.append(cur[1]); prev = cur
+    if not cs: cs = [cw / 2]; ws = [cw * 0.4]
+    return np.array(cs), np.array(ws)
+def smooth_x(cs, n):
     xs = np.interp(np.arange(n) / FPS, np.arange(len(cs)) / 10.0, cs)
-    k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); xs = np.convolve(xp, k, "valid")
-    return xs
+    k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); return np.convolve(xp, k, "valid")
+def lab_stats(img):
+    lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32).reshape(-1, 3); return lab.mean(0), lab.std(0)
+def grab(path, box, ss, t):
+    x0, y0, cw, ch = box
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{ss + t:.2f}", "-i", path, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{x0}:{y0},scale=480:-2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    hh = int(ch * 480 / cw) // 2 * 2; return np.frombuffer(r, np.uint8)[:480 * hh * 3].reshape(hh, 480, 3)
+def shot_stats(path, box, ss, dur):
+    ms = []; ss_ = []
+    for f_ in (0.15, 0.5, 0.85):
+        try: m, s = lab_stats(grab(path, box, ss, dur * f_)); ms.append(m); ss_.append(s)
+        except Exception: pass
+    return (np.mean(ms, 0), np.mean(ss_, 0)) if ms else None
+HOOKSTAT = None
+def cmatch(img, tgt, alpha=0.65):
+    lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32); m, s = tgt["src"]; tm, ts = HOOKSTAT
+    g = np.clip(ts / np.maximum(s, 1), 0.75, 1.35); out = (lab - m) * g + tm; out = lab * (1 - alpha) + out * alpha
+    return cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB)
 def bgblur(im):
     s = im.resize((135, 240), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
     return Image.blend(s, Image.new("RGB", (W, H), (8, 8, 8)), 0.30)
 
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", M + "/yen_video.mp4"], stdin=subprocess.PIPE)
-_st = [0] + [round(x[0] * FPS) for x in SHOTS[:-1]]; GLITCH = {_st.index(round(b * FPS)) + 1 for b in BLK}
+GLITCH = set()
 FS = lambda cw, ch: cw * ch * 3
 blk = [round(t * FPS) for t in BLK]
 BOUNDS = []; _f = 0
 for i_, sh_ in enumerate(SHOTS):
     _e = TOTAL if i_ == len(SHOTS) - 1 else round(sh_[0] * FPS); BOUNDS.append((_f, _e)); _f = _e
 STAMP_EFF = []
+GLITCH = set()
 for st_t, st_text, sy, sx, sa in STAMPS:
     sf = round(st_t * FPS); k_ = next(i for i, (b0, b1) in enumerate(BOUNDS) if b0 <= sf < b1)
     if BOUNDS[k_][1] - sf < 14 and k_ + 1 < len(BOUNDS): sf = BOUNDS[k_][1]; k_ += 1
@@ -181,10 +192,13 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
     if ONLY is not None and idx not in ONLY: f0 = f1; continue
     bx0, by0, cw, ch = content_box(src)
-    if mode == "cov": cwin = ch * W / H; s = H / ch
-    else: s = min(1.25, max(1.0, 1020.0 / ch)); cwin = W / s
-    cwin = min(cwin, cw)
-    xs = track(src, (bx0, by0, cw, ch), ss, n, cwin)
+    cs_, ws_ = track(src, (bx0, by0, cw, ch), ss, n)
+    if mode == "cov": cwin = ch * W / H
+    else: cwin = float(np.clip(1.38 * np.percentile(ws_, 85), max(864.0, 0.55 * cw), cw))
+    cwin = min(cwin, cw); xs = smooth_x(cs_, n)
+    sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
+    if HOOKSTAT is None and idx == 0: HOOKSTAT = sst
+    cm = {"src": sst} if (sst is not None and HOOKSTAT is not None and idx > 0) else None
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", src, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{bx0}:{by0},fps={FPS}",
                            "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     block_start = f0 in blk; bi = blk.index(f0) if block_start else -1; last = None
@@ -193,6 +207,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         if len(buf) == cw * ch * 3: last = buf
         elif last is None: break
         src_im = Image.frombuffer("RGB", (cw, ch), last, "raw", "RGB", 0, 1)
+        if cm is not None: src_im = Image.fromarray(cmatch(np.asarray(src_im), cm))
         z = 1.0 + 0.025 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.04 - 0.025 * ease(k / max(1, n - 1))
         cw_k = cwin / z; ch_k = ch / z; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = (ch - ch_k) / 2
         if mode == "cov":
