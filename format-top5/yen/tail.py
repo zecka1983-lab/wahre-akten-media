@@ -31,13 +31,13 @@ def track(path, box, ss, n, cwin):
         d = [b for b in detect(f) if b[3] > 0.22 * hh]; d.sort(key=lambda b: -b[2] * b[3])
         if d:
             top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc
-            if ux1 - ux0 <= cwin * 0.92: c = (ux0 + ux1) / 2
+            if ux1 - ux0 <= cwin * 1.1: c = (ux0 + ux1) / 2
             else: b = d[0]; c = (b[0] + b[2] / 2) / sc
         else: c = prev
         cs.append(c); prev = c
     if not cs: cs = [cw / 2]
     xs = np.interp(np.arange(n) / FPS, np.arange(len(cs)) / 10.0, cs)
-    k = np.exp(-0.5 * (np.arange(-20, 21) / 8.0) ** 2); k /= k.sum(); xp = np.pad(xs, 20, mode="edge"); xs = np.convolve(xp, k, "valid")
+    k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); xs = np.convolve(xp, k, "valid")
     return xs
 def bgblur(im):
     s = im.resize((135, 240), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
@@ -57,14 +57,14 @@ for st_t, st_text, sy, sx, sa in STAMPS:
     if BOUNDS[k_][1] - sf < 14 and k_ + 1 < len(BOUNDS): sf = BOUNDS[k_][1]; k_ += 1
     STAMP_EFF.append((sf, min(sf + 38, BOUNDS[k_][1]), st_text, sy, sx, sa))
 STY = {}; ONLY = [int(v) for v in os.environ["ONLY"].split(",")] if os.environ.get("ONLY") else None
-PATCH = {3: [(740, 150, 1080, 300)]}
+PATCH = {}
 f0 = 0
 for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
     if ONLY is not None and idx not in ONLY: f0 = f1; continue
     bx0, by0, cw, ch = content_box(src)
     if mode == "cov": cwin = ch * W / H; s = H / ch
-    else: s = min(1.8, 1560.0 / ch); cwin = W / s
+    else: s = min(1.25, max(1.0, 1020.0 / ch)); cwin = W / s
     cwin = min(cwin, cw)
     xs = track(src, (bx0, by0, cw, ch), ss, n, cwin)
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", src, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{bx0}:{by0},fps={FPS}",
@@ -75,7 +75,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         if len(buf) == cw * ch * 3: last = buf
         elif last is None: break
         src_im = Image.frombuffer("RGB", (cw, ch), last, "raw", "RGB", 0, 1)
-        z = 1.0 + 0.04 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.04 - 0.04 * ease(k / max(1, n - 1))
+        z = 1.0 + 0.025 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.04 - 0.025 * ease(k / max(1, n - 1))
         cw_k = cwin / z; ch_k = ch / z; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = (ch - ch_k) / 2
         if mode == "cov":
             im = src_im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw_k, y0 + ch_k))

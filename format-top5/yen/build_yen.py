@@ -18,13 +18,13 @@ TAGS = [("MICHAEL WOODS", "PLATZ 7"), ("HIROYUKI IKEUCHI", "PLATZ 6 · GENERAL M
 # (end, mode, src, start)  cov = tracked full-screen crop, fit = tracked crop zoomed on blurred backdrop
 SHOTS = [
  (3.72, "cov", HK, 0.0),
- (7.3, "cov", WO, 12.0), (10.8, "fit", WO, 20.0), (14.4, "fit", WO, 52.0), (18.16, "fit", WO, 76.0),
- (21.8, "fit", MI, 44.0), (25.4, "fit", MI, 84.0), (29.0, "fit", MI, 68.0), (32.0, "fit", MI, 120.0), (34.36, "fit", MI, 100.5),
- (38.0, "fit", W7, 28.0), (41.5, "fit", W7, 48.0), (45.0, "fit", W7, 60.0), (48.4, "fit", W7, 116.0), (51.48, "fit", W7, 76.0),
- (55.2, "fit", WB, 28.0), (58.6, "fit", WB, 40.0), (62.0, "fit", WB, 76.0), (64.5, "fit", WB, 112.0), (66.72, "fit", WB, 128.0),
- (70.3, "fit", AD, 8.0), (73.9, "fit", AD, 20.0), (77.4, "fit", AD, 72.0), (80.8, "fit", AD, 84.0), (84.0, "fit", AD, 136.0),
- (87.6, "fit", SH, 116.0), (91.0, "fit", SH, 128.0), (94.5, "fit", SH, 228.0), (97.8, "fit", SH, 488.0), (100.92, "fit", SH, 392.0),
- (104.6, "fit", SA, 8.0), (108.2, "fit", SA, 84.0), (111.8, "fit", SA, 56.0), (113.6, "fit", SA, 100.0), (TEND, "fit", SA, 136.0),
+ (7.12, "fit", WO, 19.6), (11.12, "fit", WO, 53.4), (14.52, "fit", WO, 107.0), (18.16, "fit", WO, 134.6),
+ (21.46, "fit", MI, 66.3), (24.76, "fit", MI, 90.6), (27.76, "fit", MI, 131.1), (31.06, "fit", MI, 136.3), (34.36, "fit", MI, 145.1),
+ (38.64, "fit", W7, 99.3), (42.92, "fit", W7, 106.0), (47.20, "fit", W7, 115.6), (51.48, "fit", W7, 49.4),
+ (56.08, "fit", WB, 15.6), (59.98, "fit", WB, 233.2), (63.28, "fit", WB, 125.7), (66.72, "fit", WB, 85.5),
+ (70.32, "fit", AD, 6.5), (74.32, "fit", AD, 10.6), (78.52, "fit", AD, 27.2), (84.0, "fit", AD, 140.6),
+ (88.2, "fit", SH, 198.6), (92.6, "fit", SH, 219.7), (96.8, "fit", SH, 227.6), (100.92, "fit", SH, 489.0),
+ (105.42, "fit", SA, 19.6), (108.92, "fit", SA, 57.3), (TEND, "fit", SA, 137.6),
 ]
 STAMPS = [(7.6, "AKROBATIK", 1130, 0, -4), (10.2, "SCHNELLE TRITTE", 1130, 20, 3), (14.8, "DURCHSCHAUT", 1130, -30, -4),
           (20.0, "STÄRKE", 1130, 0, -4), (25.8, "KEINE CHANCE", 1130, 30, 4), (29.6, "KONTER", 1130, -30, -4), (32.4, "SIEG", 1100, 0, 4),
@@ -149,13 +149,13 @@ def track(path, box, ss, n, cwin):
         d = [b for b in detect(f) if b[3] > 0.22 * hh]; d.sort(key=lambda b: -b[2] * b[3])
         if d:
             top = d[:2]; ux0 = min(b[0] for b in top) / sc; ux1 = max(b[0] + b[2] for b in top) / sc
-            if ux1 - ux0 <= cwin * 0.92: c = (ux0 + ux1) / 2
+            if ux1 - ux0 <= cwin * 1.1: c = (ux0 + ux1) / 2
             else: b = d[0]; c = (b[0] + b[2] / 2) / sc
         else: c = prev
         cs.append(c); prev = c
     if not cs: cs = [cw / 2]
     xs = np.interp(np.arange(n) / FPS, np.arange(len(cs)) / 10.0, cs)
-    k = np.exp(-0.5 * (np.arange(-20, 21) / 8.0) ** 2); k /= k.sum(); xp = np.pad(xs, 20, mode="edge"); xs = np.convolve(xp, k, "valid")
+    k = np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2); k /= k.sum(); xp = np.pad(xs, 40, mode="edge"); xs = np.convolve(xp, k, "valid")
     return xs
 def bgblur(im):
     s = im.resize((135, 240), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
@@ -175,14 +175,14 @@ for st_t, st_text, sy, sx, sa in STAMPS:
     if BOUNDS[k_][1] - sf < 14 and k_ + 1 < len(BOUNDS): sf = BOUNDS[k_][1]; k_ += 1
     STAMP_EFF.append((sf, min(sf + 38, BOUNDS[k_][1]), st_text, sy, sx, sa))
 STY = {}; ONLY = [int(v) for v in os.environ["ONLY"].split(",")] if os.environ.get("ONLY") else None
-PATCH = {3: [(740, 150, 1080, 300)]}
+PATCH = {}
 f0 = 0
 for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
     if ONLY is not None and idx not in ONLY: f0 = f1; continue
     bx0, by0, cw, ch = content_box(src)
     if mode == "cov": cwin = ch * W / H; s = H / ch
-    else: s = min(1.8, 1560.0 / ch); cwin = W / s
+    else: s = min(1.25, max(1.0, 1020.0 / ch)); cwin = W / s
     cwin = min(cwin, cw)
     xs = track(src, (bx0, by0, cw, ch), ss, n, cwin)
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", src, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{bx0}:{by0},fps={FPS}",
@@ -193,7 +193,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         if len(buf) == cw * ch * 3: last = buf
         elif last is None: break
         src_im = Image.frombuffer("RGB", (cw, ch), last, "raw", "RGB", 0, 1)
-        z = 1.0 + 0.04 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.04 - 0.04 * ease(k / max(1, n - 1))
+        z = 1.0 + 0.025 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.04 - 0.025 * ease(k / max(1, n - 1))
         cw_k = cwin / z; ch_k = ch / z; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = (ch - ch_k) / 2
         if mode == "cov":
             im = src_im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw_k, y0 + ch_k))
