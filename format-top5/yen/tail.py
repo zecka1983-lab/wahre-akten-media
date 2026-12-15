@@ -75,6 +75,12 @@ for st_t, st_text, sy, sx, sa in STAMPS:
     STAMP_EFF.append((sf, min(sf + 38, BOUNDS[k_][1]), st_text, sy, sx, sa))
 STY = {}; ONLY = [int(v) for v in os.environ["ONLY"].split(",")] if os.environ.get("ONLY") else None
 PATCH = {}
+PUSER = M + "/portraits_user/"; PFILES = ["8", "7", "9", "11", "12", "10", "13"]; PN = 62; PX = 8
+def load_portrait(i):
+    p = Image.open(PUSER + PFILES[i] + ".webp").convert("RGB")
+    if abs(p.width / p.height - W / H) < 0.02: return p.resize((W, H), Image.LANCZOS)
+    bgp = bgblur(p); fgp = p.resize((W, int(round(p.height * W / p.width))), Image.LANCZOS); bgp.paste(fgp, (0, (H - fgp.height) // 2)); return bgp
+PORT = {}
 f0 = 0
 for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
@@ -103,6 +109,11 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         else:
             fg = src_im.resize((W, int(round(ch_k * W / cw_k))), Image.LANCZOS, box=(x0, y0, x0 + cw_k, y0 + ch_k))
             im = bgblur(src_im); im.paste(fg, (0, (H - fg.height) // 2 - 40))
+        if block_start and k < PN + PX:
+            if bi not in PORT: PORT[bi] = load_portrait(bi)
+            pz = 1.0 + 0.07 * min(1.0, k / PN); pw = W / pz; ph = H / pz
+            pim = PORT[bi].resize((W, H), Image.BICUBIC, box=((W - pw) / 2, (H - ph) / 2 - 20 * (1 - 1 / pz) * 4, (W + pw) / 2, (H + ph) / 2 - 20 * (1 - 1 / pz) * 4))
+            im = pim if k < PN else Image.blend(pim, im, (k - PN + 1) / (PX + 1))
         if idx in PATCH: im = patch(im, PATCH[idx])
         gf = f0 + k; t = gf / FPS
         det = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR) if (block_start and k == 10) else None
