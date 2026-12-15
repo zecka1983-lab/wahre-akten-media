@@ -58,7 +58,7 @@ def cmatch(img, tgt, alpha=0.65):
 _cl = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(6, 6))
 def enhance(img, lowq=False):
     a = np.asarray(img); lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB); L = lab[..., 0]
-    Lf = (L.astype(np.float32) / 255.0) ** 0.86 * 255.0; L2 = _cl.apply(np.clip(Lf, 0, 255).astype(np.uint8)); lab[..., 0] = (0.6 * L2 + 0.4 * Lf).astype(np.uint8)
+    Lf = (L.astype(np.float32) / 255.0) ** (1.12 if lowq else 0.86) * 255.0 * (0.9 if lowq else 1.0); L2 = _cl.apply(np.clip(Lf, 0, 255).astype(np.uint8)); lab[..., 0] = (0.6 * L2 + 0.4 * Lf).astype(np.uint8)
     out = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB); bl = cv2.GaussianBlur(out, (0, 0), 1.6 if lowq else 1.2); amt = 0.9 if lowq else 0.7
     return Image.fromarray(np.clip(out.astype(np.float32) * (1 + amt) - bl.astype(np.float32) * amt, 0, 255).astype(np.uint8))
 def bgblur(im):
@@ -98,7 +98,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     cwin = min(cwin, cw); xs = smooth_x(cs_, n)
     wi = np.interp(np.arange(n) / FPS, np.arange(len(ws_)) / 10.0, ws_); wp = np.pad(wi, 15, mode="edge")
     wm = np.max(np.lib.stride_tricks.sliding_window_view(wp, 31), axis=1)[:n]; wk_ = np.convolve(np.pad(wm, 40, mode='edge'), np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2) / np.exp(-0.5 * (np.arange(-40, 41) / 14.0) ** 2).sum(), 'valid')
-    CWK = np.clip(1.06 * wk_, 0.52 * cw, cw) if mode != "cov" else np.full(n, cwin)
+    WIDE = src in (AD, SH, SA); CWK = np.clip((1.16 if WIDE else 1.06) * wk_, (0.62 if WIDE else 0.52) * cw, cw) if mode != "cov" else np.full(n, cwin)
     LOWQ = src == WB
     sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
     if HOOKSTAT is None and idx == 0: HOOKSTAT = sst
@@ -112,7 +112,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         elif last is None: break
         src_im = Image.frombuffer("RGB", (cw, ch), last, "raw", "RGB", 0, 1)
         if cm is not None: src_im = Image.fromarray(cmatch(np.asarray(src_im), cm))
-        z = 1.0 + 0.045 * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.05 - 0.045 * ease(k / max(1, n - 1))
+        zA = 0.02 if WIDE else 0.045; z = 1.0 + zA * ease(k / max(1, n - 1)) if idx % 2 == 0 else 1.0 + zA * (1 - ease(k / max(1, n - 1)))
         cw_k = min(CWK[min(k, n - 1)] / z, cw); ch_k = ch / z; cx = float(xs[min(k, len(xs) - 1)]); x0 = min(max(cx - cw_k / 2, 0), cw - cw_k); y0 = (ch - ch_k) / 2
         if mode == "cov":
             im = src_im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw_k, y0 + ch_k))
