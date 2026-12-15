@@ -57,13 +57,14 @@ for st_t, st_text, sy, sx, sa in STAMPS:
     if BOUNDS[k_][1] - sf < 14 and k_ + 1 < len(BOUNDS): sf = BOUNDS[k_][1]; k_ += 1
     STAMP_EFF.append((sf, min(sf + 38, BOUNDS[k_][1]), st_text, sy, sx, sa))
 STY = {}; ONLY = [int(v) for v in os.environ["ONLY"].split(",")] if os.environ.get("ONLY") else None
+PATCH = {3: [(740, 150, 1080, 300)]}
 f0 = 0
 for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     f1 = TOTAL if idx == len(SHOTS) - 1 else round(tend * FPS); n = f1 - f0
     if ONLY is not None and idx not in ONLY: f0 = f1; continue
     bx0, by0, cw, ch = content_box(src)
     if mode == "cov": cwin = ch * W / H; s = H / ch
-    else: s = min(1.5, 1500.0 / ch); cwin = W / s
+    else: s = min(1.8, 1560.0 / ch); cwin = W / s
     cwin = min(cwin, cw)
     xs = track(src, (bx0, by0, cw, ch), ss, n, cwin)
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", src, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{bx0}:{by0},fps={FPS}",
@@ -81,6 +82,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         else:
             fg = src_im.resize((W, int(round(ch_k * W / cw_k))), Image.LANCZOS, box=(x0, y0, x0 + cw_k, y0 + ch_k))
             im = bgblur(src_im); im.paste(fg, (0, (H - fg.height) // 2 - 40))
+        if idx in PATCH: im = patch(im, PATCH[idx])
         gf = f0 + k; t = gf / FPS
         det = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR) if (block_start and k == 10) else None
         fr = im
