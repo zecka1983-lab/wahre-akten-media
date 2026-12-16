@@ -220,7 +220,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
         for f_ in ([1.16, 1.25, 1.35, 1.5, 1.8] if WIDE else [1.06, 1.14, 1.24, 1.36, 1.5, 1.8]):
             cf_, CWK = cut_frac(f_)
             if cf_ < 0.04: break
-        if os.environ.get("TIGHT") and src in (WB, SA): CWK = np.minimum(CWK, 0.62 * cw)
+        if os.environ.get("TIGHT") and src in (WB,): CWK = np.minimum(CWK, 0.62 * cw)
         print("shot", idx, "factor", f_, "cut%.2f" % cf_, flush=True)
     LOWQ = src == WB
     sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
