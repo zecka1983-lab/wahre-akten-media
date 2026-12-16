@@ -38,9 +38,7 @@ def ease(x): return x * x * (3 - 2 * x)
 def eout(x): return 1 - (1 - x) ** 3
 def F(sz): return ImageFont.truetype(FONT, sz)
 def grade(arr):
-    g = arr.mean(2, keepdims=True); arr = g * 0.20 + arr * 0.80
-    arr = (arr - 128.0) * 1.09 + 128.0; arr[..., 0] += 4; arr[..., 2] -= 3
-    return arr * VIG[..., None]
+    return arr  # original colors: no grade
 def dust(arr):
     for _ in range(int(RNG.integers(3, 8))):
         x = int(RNG.integers(0, W - 6)); y = int(RNG.integers(0, H - 6)); arr[y:y + int(RNG.integers(1, 4)), x:x + int(RNG.integers(1, 4))] += 90
@@ -170,8 +168,7 @@ def cmatch(img, tgt, alpha=0.65):
 _cl = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(6, 6))
 def enhance(img, lowq=False):
     a = np.asarray(img); lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB); L = lab[..., 0]
-    Lf = (L.astype(np.float32) / 255.0) ** (1.12 if lowq else 0.86) * 255.0 * (0.9 if lowq else 1.0); L2 = _cl.apply(np.clip(Lf, 0, 255).astype(np.uint8)); lab[..., 0] = (0.6 * L2 + 0.4 * Lf).astype(np.uint8)
-    out = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB); bl = cv2.GaussianBlur(out, (0, 0), 1.6 if lowq else 1.2); amt = 0.9 if lowq else 0.7
+    out = a; bl = cv2.GaussianBlur(out, (0, 0), 1.6 if lowq else 1.2); amt = 0.9 if lowq else 0.7
     return Image.fromarray(np.clip(out.astype(np.float32) * (1 + amt) - bl.astype(np.float32) * amt, 0, 255).astype(np.uint8))
 def bgblur(im):
     s = im.resize((135, 240), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
@@ -227,7 +224,7 @@ for idx, (tend, mode, src, ss) in enumerate(SHOTS):
     LOWQ = src == WB
     sst = shot_stats(src, (bx0, by0, cw, ch), ss, n / FPS)
     if HOOKSTAT is None and idx == 0: HOOKSTAT = sst
-    cm = {"src": sst} if (sst is not None and HOOKSTAT is not None and idx > 0) else None
+    cm = None  # original colors, no match to hook
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(ss), "-i", src, "-t", f"{n / FPS + 0.2:.3f}", "-vf", f"crop={cw}:{ch}:{bx0}:{by0},fps={FPS}" + (",hqdn3d=3:2.5:6:5" if LOWQ else ""),
                            "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     block_start = f0 in blk; bi = blk.index(f0) if block_start else -1; last = None

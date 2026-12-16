@@ -9,9 +9,7 @@ def ease(x): return x * x * (3 - 2 * x)
 def eout(x): return 1 - (1 - x) ** 3
 def F(sz): return ImageFont.truetype(FONT, sz)
 def grade(arr):
-    g = arr.mean(2, keepdims=True); arr = g * 0.20 + arr * 0.80
-    arr = (arr - 128.0) * 1.09 + 128.0; arr[..., 0] += 4; arr[..., 2] -= 3
-    return arr * VIG[..., None]
+    return arr  # original colors: no grade
 def dust(arr):
     for _ in range(int(RNG.integers(3, 8))):
         x = int(RNG.integers(0, W - 6)); y = int(RNG.integers(0, H - 6)); arr[y:y + int(RNG.integers(1, 4)), x:x + int(RNG.integers(1, 4))] += 90
