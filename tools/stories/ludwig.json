@@ -1,0 +1,22 @@
+{"name":"ludwig","tag":"Wahre Geschichte","stamp":"UNGEKLÄRT",
+"lines":[
+"Das ist der Tod eines Königs, den bis heute niemand erklären kann. Ludwig der Zweite. Der Märchenkönig.",
+"Bayern, 1886. Ludwig baut Schlösser wie aus einem Traum. Er schläft am Tag – und reitet nachts allein durch die Berge.",
+"Seine Minister haben genug. Vier Ärzte erklären ihn für verrückt, ohne ihn je untersucht zu haben. Am zwölften Juni wird er festgenommen und nach Schloss Berg gebracht.",
+"Am nächsten Abend geht er mit seinem Arzt, Doktor von Gudden, am Starnberger See spazieren. Sie kommen nie zurück.",
+"Gegen halb elf findet man beide im flachen Wasser. Tot. Der König war ein guter Schwimmer. Das Wasser reicht kaum bis zur Hüfte.",
+"Seine Taschenuhr ist um 18 Uhr 54 stehen geblieben. Gudden hat Würgemale am Hals. Und ein Fischer erzählt später: Der König wurde erschossen.",
+"Selbstmord? Mord? Eine Flucht, die schiefging? Die Familie Wittelsbach erlaubt bis heute keine Untersuchung.",
+"Was glaubst du: Was geschah in dieser Nacht am Starnberger See? Schreib's in die Kommentare."],
+"cap":{"1":"BAYERN · 1886","3":"SCHLOSS BERG · 13. JUNI 1886"},
+"key":["TOD","NIEMAND","NACHTS","VERRÜCKT","NIE","TOT","SCHWIMMER","ERSCHOSSEN","MORD","KEINE","WÜRGEMALE","FESTGENOMMEN"],
+"shots":[
+ [{"k":"zoom","i":"p43","c":[0.5,0.3,620]},{"k":"fit","i":"neu"}],
+ [{"k":"zoom","i":"neu","c":[0.47,0.4,1150]},{"k":"fit","i":"p149"},{"k":"fit","i":"p71"}],
+ [{"k":"fit","i":"zeitung","y":900,"ell":[540,420,330,70]},{"k":"zoom","i":"p42","c":[0.5,0.45,1100]},{"k":"fit","i":"p245","dark":1}],
+ [{"k":"fit","i":"p241"},{"k":"fit","i":"p147"}],
+ [{"k":"fit","i":"p148","dark":1},{"k":"neg","i":"p147","c":[0.5,0.6,700]}],
+ [{"k":"zoom","i":"p10","c":[0.5,0.45,900]},{"k":"fit","i":"p14","dark":1},{"k":"fit","i":"p245","dark":1}],
+ [{"k":"fit","i":"p42"},{"k":"zoom","i":"p10","c":[0.5,0.25,700]}],
+ [{"k":"zoom","i":"p43","c":[0.5,0.22,520],"out":1}]],
+"credits":"Bilder: L. v. Kobell „König Ludwig II. von Bayern und die Kunst“ (1898), Augsburger Abendzeitung 11. Juni 1886 (BSB), Neuschwanstein um 1909 (Tekniska museet, Stockholm) – gemeinfrei."}

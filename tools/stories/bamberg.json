@@ -1,0 +1,22 @@
+{"name":"bamberg","tag":"Wahre Geschichte","stamp":"UNSCHULDIG",
+"lines":[
+"Das ist der Brief eines Mannes, der wusste, dass er sterben muss. Heimlich geschrieben – in einem Hexengefängnis.",
+"Bamberg, 1627. Der Fürstbischof lässt ein eigenes Haus bauen. Nur für Hexen. Die Leute nennen es: das Drudenhaus.",
+"Wer dort hineinkommt, kommt selten wieder heraus. Unter Folter nennt jeder neue Namen. Nachbarn. Freunde. Sogar Ratsherren.",
+"Im Sommer 1628 trifft es den Bürgermeister selbst: Johannes Junius. Zuerst gesteht er nichts. Dann wird er gefoltert. Dann gesteht er alles.",
+"Kurz vor seinem Tod schmuggelt er einen Brief hinaus. An seine Tochter Veronika.",
+"Er schreibt: Unschuldig bin ich in das Gefängnis gekommen. Unschuldig muss ich sterben. Denn wer in das Drudenhaus kommt, der muss ein Hexer werden.",
+"Am 6. August 1628 wird Junius hingerichtet. Bis 1631 sterben im Bistum Bamberg Hunderte Menschen. Sein Brief ist bis heute erhalten.",
+"Was denkst du: Wie konnte eine ganze Stadt so etwas zulassen? Schreib's in die Kommentare."],
+"cap":{"1":"BAMBERG · 1627","3":"BAMBERG · SOMMER 1628"},
+"key":["STERBEN","HEXENGEFÄNGNIS","HEXEN","DRUDENHAUS","FOLTER","NAMEN","BÜRGERMEISTER","GEFOLTERT","ALLES","BRIEF","UNSCHULDIG","HINGERICHTET","HUNDERTE","HEXER"],
+"shots":[
+ [{"k":"zoom","i":"brief1","c":[0.5,0.25,820]},{"k":"zoom","i":"brief2","c":[0.5,0.5,1000]}],
+ [{"k":"fit","i":"t118734"},{"k":"fit","i":"hexenhaus","lab":[830,620,"Drudenhaus",-6]},{"k":"zoom","i":"hexenhaus","c":[0.3,0.33,760]}],
+ [{"k":"fit","i":"t115519","dark":1},{"k":"fit","i":"t116707"},{"k":"fit","i":"t119179"}],
+ [{"k":"fit","i":"t118696"},{"k":"fit","i":"t117026","dark":1},{"k":"neg","i":"t115513","c":[0.5,0.5,1400]}],
+ [{"k":"zoom","i":"brief1","c":[0.5,0.2,900],"out":1},{"k":"fit","i":"t115501"}],
+ [{"k":"fit","i":"brief2"},{"k":"zoom","i":"brief1","c":[0.5,0.7,900]},{"k":"fit","i":"hexenhaus","dark":1}],
+ [{"k":"fit","i":"t117895"},{"k":"fit","i":"mandat"},{"k":"fit","i":"t118698"}],
+ [{"k":"zoom","i":"hexenhaus","c":[0.3,0.33,600],"out":1}]],
+"credits":"Bilder: Das Bamberger Hexenhaus (Kupferstich 1627) und Brief des Johannes Junius (1628) aus Soldan/Heppe „Geschichte der Hexenprozesse“ (1912); Bamberg 1901–1907 (Tekniska museet, Stockholm) – gemeinfrei."}
