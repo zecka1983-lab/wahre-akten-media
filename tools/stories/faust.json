@@ -14,10 +14,10 @@
 "shots":[
  [{"k":"zoom","i":"rembrandt","c":[0.33,0.5,1900]},{"k":"zoom","i":"rembrandt","c":[0.62,0.3,1500]}],
  [{"k":"fit","i":"t116627"},{"k":"fit","i":"t118319"},{"k":"fit","i":"t116687"}],
- [{"k":"fit","i":"t117895","lab":[800,620,"Bamberg 1520",-6]},{"k":"fit","i":"t115222"},{"k":"fit","i":"t119049"}],
+ [{"k":"fit","i":"t117895","lab":[700,640,"Bamberg 1520",-6]},{"k":"fit","i":"t115222"},{"k":"fit","i":"t119049"}],
  [{"k":"fit","i":"t118709"},{"k":"fit","i":"t115576","dark":1}],
  [{"k":"neg","i":"rembrandt","c":[0.33,0.5,1900]},{"k":"fit","i":"t115222","dark":1}],
  [{"k":"zoom","i":"rembrandt","c":[0.62,0.28,1100]},{"k":"fit","i":"titel"}],
- [{"k":"zoom","i":"titel","c":[0.5,0.78,700]},{"k":"fit","i":"t118933"}],
+ [{"k":"zoom","i":"titel","c":[0.5,0.8,700]},{"k":"fit","i":"t118933"}],
  [{"k":"zoom","i":"rembrandt","c":[0.3,0.45,1500],"out":1}]],
 "credits":"Bilder: Rembrandt „Faust“ (Radierung um 1652, Cleveland Museum of Art, CC0), Titel der „Historia von D. Johann Fausten“ (1587), Städteansichten Erfurt, Rothenburg, Nürnberg, Bamberg 1901–1908 (Tekniska museet, Stockholm) – gemeinfrei."}
